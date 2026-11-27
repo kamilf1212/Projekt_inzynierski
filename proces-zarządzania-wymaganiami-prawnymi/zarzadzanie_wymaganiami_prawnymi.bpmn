@@ -1,0 +1,440 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_0vowzls" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.52.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.9.0">
+  <bpmn:collaboration id="Collaboration_04payxm">
+    <bpmn:participant id="Participant_1mi3cn8" name="Bank" processRef="Process_00t8s0l" />
+  </bpmn:collaboration>
+  <bpmn:message id="Message_Zmiana" name="Zmiana przepisu lub nowa interpretacja" />
+  <bpmn:process id="Process_00t8s0l" isExecutable="true">
+    <bpmn:laneSet id="LaneSet_02sapy0">
+      <bpmn:lane id="Lane_1yd5vnz" name="Analityk prawny / Compliance officer">
+        <bpmn:flowNodeRef>StartEvent_1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_1d6m3cb</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_Dostawca</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Rejestracja</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Dostawca</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_0seofoc" name="Analityk biznesowy / Analityk wymagań">
+        <bpmn:flowNodeRef>Activity_1lpfss4</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_1titb4l" name="Architekt / Programista">
+        <bpmn:flowNodeRef>Activity_1qgtgo2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_1op4tle</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_1j4g3re</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_1qowz5q" name="Tester / QA">
+        <bpmn:flowNodeRef>GW_DaneProd</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Wniosek</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_PrzygotowanieTestow</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_1en41fm</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_15fout5</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Weryfikacja</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_1tt5bac</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_0fcr6rp" name="Osoba zatwierdzająca">
+        <bpmn:flowNodeRef>Task_ZatwierdzenieWyjatku</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_1m37yf6</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_18lhx3y</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_Decyzja</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="StartEvent_1" name="Wykryto nowy lub zmieniony przepis">
+      <bpmn:outgoing>Flow_1i9j8un</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Activity_1d6m3cb" name="Identyfikacja obowiązków wynikających z przepisu">
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0hsjnlo</bpmn:incoming>
+      <bpmn:outgoing>Flow_15ziio5</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="GW_Dostawca" name="Czy wdrożenie opiera się na dostawcy usług ICT?">
+      <bpmn:incoming>Flow_15ziio5</bpmn:incoming>
+      <bpmn:outgoing>Flow_Dostawca_Tak</bpmn:outgoing>
+      <bpmn:outgoing>Flow_0pt8892</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Flow_1i9j8un" sourceRef="StartEvent_1" targetRef="Task_Rejestracja" />
+    <bpmn:sequenceFlow id="Flow_0hsjnlo" sourceRef="Task_Rejestracja" targetRef="Activity_1d6m3cb" />
+    <bpmn:sequenceFlow id="Flow_15ziio5" sourceRef="Activity_1d6m3cb" targetRef="GW_Dostawca" />
+    <bpmn:sequenceFlow id="Flow_00tp22s" sourceRef="Task_ZatwierdzenieWyjatku" targetRef="Gateway_1m37yf6" />
+    <bpmn:sequenceFlow id="Flow_Wdrozenie_Weryf" sourceRef="Activity_1j4g3re" targetRef="Task_Weryfikacja" />
+    <bpmn:sequenceFlow id="Flow_06e13f9" sourceRef="Task_Weryfikacja" targetRef="Event_1tt5bac" />
+    <bpmn:sequenceFlow id="Flow_Dec_GW" sourceRef="Activity_18lhx3y" targetRef="GW_Decyzja" />
+    <bpmn:sequenceFlow id="Flow_Decyzja_PoprWym" name="Nie" sourceRef="GW_Decyzja" targetRef="Activity_1lpfss4">
+      <bpmn:conditionExpression xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="bpmn:tFormalExpression">=decyzja = "poprawki wymagań"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Decyzja_Akceptacja" name="Tak" sourceRef="GW_Decyzja" targetRef="Activity_1j4g3re" />
+    <bpmn:sequenceFlow id="Flow_1p0xhwl" sourceRef="Activity_15fout5" targetRef="Activity_18lhx3y" />
+    <bpmn:sequenceFlow id="Flow_1voll6l" name="Nie" sourceRef="Gateway_1m37yf6" targetRef="Activity_15fout5" />
+    <bpmn:sequenceFlow id="Flow_05omf6l" name="Tak" sourceRef="Gateway_1m37yf6" targetRef="Activity_1en41fm" />
+    <bpmn:sequenceFlow id="Flow_1g0faxo" name="Nie" sourceRef="GW_DaneProd" targetRef="Activity_15fout5" />
+    <bpmn:sequenceFlow id="Flow_1ltd9dc" sourceRef="Activity_1en41fm" targetRef="Activity_15fout5" />
+    <bpmn:sequenceFlow id="Flow_Dostawca_Tak" name="Tak" sourceRef="GW_Dostawca" targetRef="Task_Dostawca">
+      <bpmn:conditionExpression xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="bpmn:tFormalExpression">=wdrozenieOpieraSieNaDostawcyICT = true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_0pt8892" name="Nie" sourceRef="GW_Dostawca" targetRef="Activity_1lpfss4" />
+    <bpmn:sequenceFlow id="Flow_11aopn7" sourceRef="Task_Dostawca" targetRef="Activity_1lpfss4" />
+    <bpmn:sequenceFlow id="Flow_0mhmfn6" sourceRef="Activity_1lpfss4" targetRef="Activity_1qgtgo2" />
+    <bpmn:userTask id="Task_Rejestracja" name="Rejestracja zmiany, ustalenie dat wejścia w życie, stosowania i okresów przejściowych">
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1i9j8un</bpmn:incoming>
+      <bpmn:outgoing>Flow_0hsjnlo</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Activity_1lpfss4" name="Utworzenie wymagań projektowych i opisanie metod weryfikacji rezultatów">
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_Decyzja_PoprWym</bpmn:incoming>
+      <bpmn:incoming>Flow_0pt8892</bpmn:incoming>
+      <bpmn:incoming>Flow_11aopn7</bpmn:incoming>
+      <bpmn:outgoing>Flow_0mhmfn6</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Activity_1qgtgo2" name="Projekt rozwiązania i awaryjny plan wycofania zmian">
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0mhmfn6</bpmn:incoming>
+      <bpmn:outgoing>Flow_13j76c7</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sequenceFlow id="Flow_13j76c7" sourceRef="Activity_1qgtgo2" targetRef="Activity_1op4tle" />
+    <bpmn:userTask id="Task_ZatwierdzenieWyjatku" name="Decyzja o wyjątku">
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_Wniosek_Zatw</bpmn:incoming>
+      <bpmn:outgoing>Flow_00tp22s</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="GW_DaneProd" name="Czy potrzebne są dane produkcyjne lub test na produkcji?">
+      <bpmn:incoming>Flow_1o1atzl</bpmn:incoming>
+      <bpmn:outgoing>Flow_DaneProd_Tak</bpmn:outgoing>
+      <bpmn:outgoing>Flow_1g0faxo</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_Wniosek" name="Wniosek o wyjątek: dane produkcyjne lub test na produkcji">
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_DaneProd_Tak</bpmn:incoming>
+      <bpmn:outgoing>Flow_Wniosek_Zatw</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Activity_1op4tle" name="Implementacja w środowisku testowym">
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_13j76c7</bpmn:incoming>
+      <bpmn:outgoing>Flow_Impl_Testy</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_PrzygotowanieTestow" name="Przygotowanie testów i zanonimizowanych danych testowych">
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_Impl_Testy</bpmn:incoming>
+      <bpmn:outgoing>Flow_1o1atzl</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sequenceFlow id="Flow_Wniosek_Zatw" sourceRef="Task_Wniosek" targetRef="Task_ZatwierdzenieWyjatku" />
+    <bpmn:sequenceFlow id="Flow_1o1atzl" sourceRef="Task_PrzygotowanieTestow" targetRef="GW_DaneProd" />
+    <bpmn:sequenceFlow id="Flow_DaneProd_Tak" name="Tak" sourceRef="GW_DaneProd" targetRef="Task_Wniosek">
+      <bpmn:conditionExpression xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="bpmn:tFormalExpression">=potrzebnyWyjatek = true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Impl_Testy" sourceRef="Activity_1op4tle" targetRef="Task_PrzygotowanieTestow" />
+    <bpmn:exclusiveGateway id="Gateway_1m37yf6" name="Czy decyzja pozwala na test w środowisku produkcyjnym?">
+      <bpmn:incoming>Flow_00tp22s</bpmn:incoming>
+      <bpmn:outgoing>Flow_1voll6l</bpmn:outgoing>
+      <bpmn:outgoing>Flow_05omf6l</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Activity_1en41fm" name="Testy w środowisku produkcyjnym">
+      <bpmn:incoming>Flow_05omf6l</bpmn:incoming>
+      <bpmn:outgoing>Flow_1ltd9dc</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:userTask id="Activity_15fout5" name="Testy w środowisku nieprodukcyjnym">
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1g0faxo</bpmn:incoming>
+      <bpmn:incoming>Flow_1voll6l</bpmn:incoming>
+      <bpmn:incoming>Flow_1ltd9dc</bpmn:incoming>
+      <bpmn:outgoing>Flow_1p0xhwl</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Activity_18lhx3y" name="Decyzja nad zatwierdzeniem rozwiązania">
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1p0xhwl</bpmn:incoming>
+      <bpmn:outgoing>Flow_Dec_GW</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="GW_Decyzja" name="Czy rozwiązanie zostało zatwierdzone?" default="Flow_Decyzja_Akceptacja">
+      <bpmn:incoming>Flow_Dec_GW</bpmn:incoming>
+      <bpmn:outgoing>Flow_Decyzja_Akceptacja</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Decyzja_PoprWym</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_Dostawca" name="Ocena wymogów dla usług zewnętrznych i klauzule umowne">
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_Dostawca_Tak</bpmn:incoming>
+      <bpmn:outgoing>Flow_11aopn7</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Activity_1j4g3re" name="Wdrożenie produkcyjne">
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_Decyzja_Akceptacja</bpmn:incoming>
+      <bpmn:outgoing>Flow_Wdrozenie_Weryf</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_Weryfikacja" name="Weryfikacja wdrożenia w środowisku produkcyjnym">
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_Wdrozenie_Weryf</bpmn:incoming>
+      <bpmn:outgoing>Flow_06e13f9</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="Event_1tt5bac" name="Wymaganie zrealizowane">
+      <bpmn:incoming>Flow_06e13f9</bpmn:incoming>
+    </bpmn:endEvent>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_04payxm">
+      <bpmndi:BPMNShape id="Participant_1mi3cn8_di" bpmnElement="Participant_1mi3cn8" isHorizontal="true">
+        <dc:Bounds x="158" y="82" width="3490" height="1330" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_0fcr6rp_di" bpmnElement="Lane_0fcr6rp" isHorizontal="true">
+        <dc:Bounds x="188" y="82" width="3460" height="210" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_1qowz5q_di" bpmnElement="Lane_1qowz5q" isHorizontal="true">
+        <dc:Bounds x="188" y="292" width="3460" height="300" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_1titb4l_di" bpmnElement="Lane_1titb4l" isHorizontal="true">
+        <dc:Bounds x="188" y="592" width="3460" height="240" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_0seofoc_di" bpmnElement="Lane_0seofoc" isHorizontal="true">
+        <dc:Bounds x="188" y="832" width="3460" height="215" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_1yd5vnz_di" bpmnElement="Lane_1yd5vnz" isHorizontal="true">
+        <dc:Bounds x="188" y="1047" width="3460" height="365" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="243" y="1199" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="217" y="1239" width="89" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1d6m3cb_di" bpmnElement="Activity_1d6m3cb">
+        <dc:Bounds x="575" y="1177" width="130" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_Dostawca_di" bpmnElement="GW_Dostawca" isMarkerVisible="true">
+        <dc:Bounds x="795" y="1192" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="772" y="1249" width="106" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Rejestracja_di" bpmnElement="Task_Rejestracja">
+        <dc:Bounds x="365" y="1177" width="130" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1lpfss4_di" bpmnElement="Activity_1lpfss4">
+        <dc:Bounds x="1045" y="910" width="130" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1qgtgo2_di" bpmnElement="Activity_1qgtgo2">
+        <dc:Bounds x="1415" y="687" width="130" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ZatwierdzenieWyjatku_di" bpmnElement="Task_ZatwierdzenieWyjatku">
+        <dc:Bounds x="1935" y="150" width="130" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_DaneProd_di" bpmnElement="GW_DaneProd" isMarkerVisible="true">
+        <dc:Bounds x="1975" y="445" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2035" y="456" width="167" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Wniosek_di" bpmnElement="Task_Wniosek">
+        <dc:Bounds x="1935" y="320" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1op4tle_di" bpmnElement="Activity_1op4tle">
+        <dc:Bounds x="1665" y="687" width="130" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_PrzygotowanieTestow_di" bpmnElement="Task_PrzygotowanieTestow">
+        <dc:Bounds x="1665" y="430" width="130" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1m37yf6_di" bpmnElement="Gateway_1m37yf6" isMarkerVisible="true">
+        <dc:Bounds x="2145" y="165" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2131" y="89" width="77" height="53" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1en41fm_di" bpmnElement="Activity_1en41fm">
+        <dc:Bounds x="2260" y="330" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_15fout5_di" bpmnElement="Activity_15fout5">
+        <dc:Bounds x="2375" y="490" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_18lhx3y_di" bpmnElement="Activity_18lhx3y">
+        <dc:Bounds x="2575" y="150" width="130" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_Decyzja_di" bpmnElement="GW_Decyzja" isMarkerVisible="true">
+        <dc:Bounds x="2785" y="165" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2770" y="118" width="81" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Dostawca_di" bpmnElement="Task_Dostawca">
+        <dc:Bounds x="1035" y="1177" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1j4g3re_di" bpmnElement="Activity_1j4g3re">
+        <dc:Bounds x="2855" y="687" width="130" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Weryfikacja_di" bpmnElement="Task_Weryfikacja">
+        <dc:Bounds x="3095" y="402" width="130" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1tt5bac_di" bpmnElement="Event_1tt5bac">
+        <dc:Bounds x="3432" y="424" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3418" y="464" width="65" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1i9j8un_di" bpmnElement="Flow_1i9j8un">
+        <di:waypoint x="279" y="1217" />
+        <di:waypoint x="365" y="1217" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0hsjnlo_di" bpmnElement="Flow_0hsjnlo">
+        <di:waypoint x="495" y="1217" />
+        <di:waypoint x="575" y="1217" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_15ziio5_di" bpmnElement="Flow_15ziio5">
+        <di:waypoint x="705" y="1217" />
+        <di:waypoint x="795" y="1217" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_00tp22s_di" bpmnElement="Flow_00tp22s">
+        <di:waypoint x="2065" y="190" />
+        <di:waypoint x="2145" y="190" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Wdrozenie_Weryf_di" bpmnElement="Flow_Wdrozenie_Weryf">
+        <di:waypoint x="2985" y="727" />
+        <di:waypoint x="3160" y="727" />
+        <di:waypoint x="3160" y="482" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_06e13f9_di" bpmnElement="Flow_06e13f9">
+        <di:waypoint x="3225" y="442" />
+        <di:waypoint x="3432" y="442" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Dec_GW_di" bpmnElement="Flow_Dec_GW">
+        <di:waypoint x="2705" y="190" />
+        <di:waypoint x="2785" y="190" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Decyzja_PoprWym_di" bpmnElement="Flow_Decyzja_PoprWym">
+        <di:waypoint x="2810" y="215" />
+        <di:waypoint x="2810" y="1130" />
+        <di:waypoint x="1125" y="1130" />
+        <di:waypoint x="1125" y="990" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2831" y="239" width="17" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Decyzja_Akceptacja_di" bpmnElement="Flow_Decyzja_Akceptacja">
+        <di:waypoint x="2835" y="190" />
+        <di:waypoint x="2920" y="190" />
+        <di:waypoint x="2920" y="687" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2869" y="172" width="18" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1p0xhwl_di" bpmnElement="Flow_1p0xhwl">
+        <di:waypoint x="2505" y="530" />
+        <di:waypoint x="2640" y="530" />
+        <di:waypoint x="2640" y="230" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1voll6l_di" bpmnElement="Flow_1voll6l">
+        <di:waypoint x="2195" y="190" />
+        <di:waypoint x="2440" y="190" />
+        <di:waypoint x="2440" y="490" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2291" y="163" width="17" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_05omf6l_di" bpmnElement="Flow_05omf6l">
+        <di:waypoint x="2170" y="215" />
+        <di:waypoint x="2170" y="370" />
+        <di:waypoint x="2260" y="370" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2176" y="292" width="18" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1g0faxo_di" bpmnElement="Flow_1g0faxo">
+        <di:waypoint x="2000" y="495" />
+        <di:waypoint x="2000" y="530" />
+        <di:waypoint x="2375" y="530" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2141" y="543" width="17" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1ltd9dc_di" bpmnElement="Flow_1ltd9dc">
+        <di:waypoint x="2360" y="370" />
+        <di:waypoint x="2410" y="370" />
+        <di:waypoint x="2410" y="490" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Dostawca_Tak_di" bpmnElement="Flow_Dostawca_Tak">
+        <di:waypoint x="845" y="1217" />
+        <di:waypoint x="1035" y="1217" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="884" y="1197" width="18" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0pt8892_di" bpmnElement="Flow_0pt8892">
+        <di:waypoint x="820" y="1192" />
+        <di:waypoint x="820" y="950" />
+        <di:waypoint x="1045" y="950" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="791" y="1069" width="17" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_11aopn7_di" bpmnElement="Flow_11aopn7">
+        <di:waypoint x="1100" y="1177" />
+        <di:waypoint x="1100" y="990" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0mhmfn6_di" bpmnElement="Flow_0mhmfn6">
+        <di:waypoint x="1175" y="950" />
+        <di:waypoint x="1325" y="950" />
+        <di:waypoint x="1325" y="727" />
+        <di:waypoint x="1415" y="727" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_13j76c7_di" bpmnElement="Flow_13j76c7">
+        <di:waypoint x="1545" y="727" />
+        <di:waypoint x="1665" y="727" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Wniosek_Zatw_di" bpmnElement="Flow_Wniosek_Zatw">
+        <di:waypoint x="2000" y="320" />
+        <di:waypoint x="2000" y="230" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1o1atzl_di" bpmnElement="Flow_1o1atzl">
+        <di:waypoint x="1795" y="470" />
+        <di:waypoint x="1975" y="470" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_DaneProd_Tak_di" bpmnElement="Flow_DaneProd_Tak">
+        <di:waypoint x="2000" y="445" />
+        <di:waypoint x="2000" y="400" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1968" y="424" width="18" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Impl_Testy_di" bpmnElement="Flow_Impl_Testy">
+        <di:waypoint x="1730" y="687" />
+        <di:waypoint x="1730" y="510" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
