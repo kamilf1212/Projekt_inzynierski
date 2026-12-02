@@ -59,6 +59,14 @@
         {
           "label": "Kontrahent",
           "value": "Kontrahent"
+        },
+        {
+          "label": "System antywirusowy",
+          "value": "System antywirusowy"
+        },
+        {
+          "label": "Alert DLP",
+          "value": "Alert DLP"
         }
       ],
       "type": "select",
@@ -74,31 +82,13 @@
     },
     {
       "label": "Dotknięta usługa",
-      "values": [
-        {
-          "label": "Płatności kartowe",
-          "value": "Płatności kartowe"
-        },
-        {
-          "label": "Przelewy natychmiastowe",
-          "value": "Przelewy natychmiastowe"
-        },
-        {
-          "label": "Bankowość internetowa",
-          "value": "Bankowość internetowa"
-        },
-        {
-          "label": "Raportowanie wewnętrzne",
-          "value": "Raportowanie wewnętrzne"
-        }
-      ],
-      "type": "select",
-      "key": "affectedService",
-      "id": "Field_service",
+      "type": "textfield",
       "layout": {
-        "row": "Row_4",
+        "row": "Row_1ieao9n",
         "columns": null
       },
+      "id": "Field_0d5ax3i",
+      "key": "affectedService",
       "validate": {
         "required": true
       }
@@ -474,7 +464,7 @@
   "executionPlatformVersion": "8.10.0",
   "exporter": {
     "name": "Camunda Modeler",
-    "version": "5.52.0"
+    "version": "5.51.1"
   },
   "schemaVersion": 19
 }

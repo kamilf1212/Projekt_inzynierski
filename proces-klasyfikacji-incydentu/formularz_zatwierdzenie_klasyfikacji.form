@@ -80,7 +80,7 @@
         "columns": null
       },
       "id": "Field_0vw43g5",
-      "key": "textarea_2pegm"
+      "key": "justification"
     },
     {
       "label": "Zatwierdź klasyfikację",
@@ -99,7 +99,7 @@
   "executionPlatformVersion": "8.10.0",
   "exporter": {
     "name": "Camunda Modeler",
-    "version": "5.52.0"
+    "version": "5.51.1"
   },
   "schemaVersion": 19
 }
