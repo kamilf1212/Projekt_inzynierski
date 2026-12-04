@@ -1,6 +1,10 @@
 {
-  "raportApprover": "Jan Kowalski",
-  "raportDecision": "approved",
+  "initialReportApprover": "Jan Kowalski",
+  "initialReportDecision": "approved",
+  "interimReportApprover": "Jan Kowalski",
+  "interimReportDecision": "approved",
+  "finalReportApprover": "Jan Kowalski",
+  "finalReportDecision": "approved",
   "approver": "Anna Kowalska",
   "decision": "poważny",
   "justification": "",
