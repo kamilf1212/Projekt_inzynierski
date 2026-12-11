@@ -83,24 +83,6 @@
           <text>500000</text>
         </outputEntry>
       </rule>
-
-      <rule id="Rule_default">
-        <inputEntry id="In_default">
-          <text>-</text>
-        </inputEntry>
-        <outputEntry id="Out_clients_default">
-          <text>100000</text>
-        </outputEntry>
-        <outputEntry id="Out_cps_default">
-          <text>500</text>
-        </outputEntry>
-        <outputEntry id="Out_txCount_default">
-          <text>10000</text>
-        </outputEntry>
-        <outputEntry id="Out_txValue_default">
-          <text>1000000</text>
-        </outputEntry>
-      </rule>
     </decisionTable>
   </decision>
   <dmndi:DMNDI>

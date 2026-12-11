@@ -58,7 +58,7 @@
         },
         {
           "label": "Incydent nie jest poważny",
-          "value": "standardowy"
+          "value": "niepoważny"
         }
       ],
       "type": "select",

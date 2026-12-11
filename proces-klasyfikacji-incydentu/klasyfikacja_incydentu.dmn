@@ -3,12 +3,12 @@
   <decision id="Decision_incydent_ICT" name="Klasyfikacja incydentu ICT">
     <variable id="Variable_1" name="Klasyfikacja incydentu ICT" typeRef="Any" />
     <decisionTable id="DecisionTable_1lllhta" hitPolicy="FIRST">
-      <input id="Input_1" label="Usługa krytyczna">
+      <input id="Input_1" label="Kryterium krytyczności usług (art. 6) spełnione">
         <inputExpression id="InputExpression_1" typeRef="boolean">
-          <text>incidentAffectsCriticalFunction or isRegulatedService or isMaliciousAccess</text>
+          <text>incidentAffectsCriticalFunction or incidentAffectsImportantFunction or isRegulatedService or isMaliciousAccess</text>
         </inputExpression>
       </input>
-      <input id="InputClause_12zwjn4" label="Nieuprawniony dostęp mogący spowodować utratę danych">
+      <input id="InputClause_12zwjn4" label="Szczególny próg utraty danych (art. 9 ust. 5 lit. b) spełniony">
         <inputExpression id="LiteralExpression_02tg26s" typeRef="boolean">
           <text>dataLossUnauthorized</text>
         </inputExpression>
@@ -17,11 +17,11 @@
         <inputExpression id="LiteralExpression_1g6av9m" typeRef="number">
           <text>(
 	if(
-		(if totalClientsCount &gt; 0 then affectedClientsCount / totalClientsCount &gt; 0.10 else false)
+		(if dbData.totalClientsCount &gt; 0 then affectedClientsCount / dbData.totalClientsCount &gt; 0.10 else false)
 		or (affectedClientsCount &gt; 100000)
-		or (if totalCounterpartiesCount &gt; 0 then affectedCounterpartiesCount / totalCounterpartiesCount &gt; 0.30 else false)
-		or (if avgDailyTransactionsCount &gt; 0 then affectedTransactionsCount / avgDailyTransactionsCount &gt; 0.10 else false)
-		or (if avgDailyTransactionsValueEur &gt; 0 then affectedTransactionsValueEur / avgDailyTransactionsValueEur &gt; 0.10 else false)
+		or (if dbData.totalCounterpartiesCount &gt; 0 then affectedCounterpartiesCount / dbData.totalCounterpartiesCount &gt; 0.30 else false)
+		or (if dbData.avgDailyTransactionsCount &gt; 0 then affectedTransactionsCount / dbData.avgDailyTransactionsCount &gt; 0.10 else false)
+		or (if dbData.avgDailyTransactionsValueEur &gt; 0 then affectedTransactionsValueEur / dbData.avgDailyTransactionsValueEur &gt; 0.10 else false)
 		or affectsKeyClients 
 		or affectsKeyCounterparties
 	) then 1 else 0
@@ -51,10 +51,11 @@
 + 
 (
 	if(
-        availabilityLost 
+        (availabilityLost 
         or authenticityLost 
         or integrityLost 
-        or confidentialityLost
+        or confidentialityLost)
+        and dataLossAdverseImpact
     ) then 1 else 0
 ) 
 +
@@ -79,7 +80,7 @@
           <text></text>
         </inputEntry>
         <outputEntry id="LiteralExpression_0foma5k">
-          <text>"standardowy"</text>
+          <text>"niepoważny"</text>
         </outputEntry>
       </rule>
       <rule id="DecisionRule_1xf55cl">
@@ -124,7 +125,7 @@
           <text>&lt;2</text>
         </inputEntry>
         <outputEntry id="LiteralExpression_1dwxx0v">
-          <text>"standardowy"</text>
+          <text>"niepoważny"</text>
         </outputEntry>
       </rule>
     </decisionTable>

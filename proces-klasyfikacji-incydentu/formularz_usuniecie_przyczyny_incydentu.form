@@ -55,6 +55,40 @@
       "key": "removedAt"
     },
     {
+      "subtype": "datetime",
+      "type": "datetime",
+      "key": "resolvedAt",
+      "label": "Moment rozwiązania incydentu",
+      "id": "Field_resolvedAt",
+      "use24h": true,
+      "timeSerializingFormat": "utc_offset",
+      "timeInterval": 1,
+      "dateLabel": "Data",
+      "timeLabel": "Godzina",
+      "layout": {
+        "row": "Row_resolvedAt",
+        "columns": null
+      },
+      "description": "Moment zakończenia incydentu; może różnić się od momentu usunięcia przyczyny."
+    },
+    {
+      "subtype": "datetime",
+      "type": "datetime",
+      "key": "serviceRestoredAt",
+      "label": "Moment przywrócenia regularnego poziomu usługi",
+      "id": "Field_serviceRestoredAt",
+      "use24h": true,
+      "timeSerializingFormat": "utc_offset",
+      "timeInterval": 1,
+      "dateLabel": "Data",
+      "timeLabel": "Godzina",
+      "layout": {
+        "row": "Row_serviceRestoredAt",
+        "columns": null
+      },
+      "description": "Moment, w którym regularne działania lub operacje wróciły do poziomu sprzed incydentu. Nie utożsamiaj z usunięciem przyczyny."
+    },
+    {
       "label": "Działania naprawcze",
       "type": "textarea",
       "layout": {

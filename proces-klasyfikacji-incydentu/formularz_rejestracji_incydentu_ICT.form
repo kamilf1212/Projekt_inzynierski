@@ -82,7 +82,25 @@
     },
     {
       "label": "Dotknięta usługa",
-      "type": "textfield",
+      "values": [
+        {
+          "label": "Płatności kartowe",
+          "value": "Płatności kartowe"
+        },
+        {
+          "label": "Przelewy natychmiastowe",
+          "value": "Przelewy natychmiastowe"
+        },
+        {
+          "label": "Bankowość internetowa",
+          "value": "Bankowość internetowa"
+        },
+        {
+          "label": "Raportowanie wewnętrzne",
+          "value": "Raportowanie wewnętrzne"
+        }
+      ],
+      "type": "select",
       "layout": {
         "row": "Row_1ieao9n",
         "columns": null
@@ -92,6 +110,40 @@
       "validate": {
         "required": true
       }
+    },
+    {
+      "subtype": "datetime",
+      "type": "datetime",
+      "key": "occurrenceAt",
+      "label": "Moment wystąpienia incydentu",
+      "id": "Field_occurrenceAt",
+      "use24h": true,
+      "timeSerializingFormat": "utc_offset",
+      "timeInterval": 1,
+      "dateLabel": "Data",
+      "timeLabel": "Godzina",
+      "layout": {
+        "row": "Row_occurrenceAt",
+        "columns": null
+      },
+      "description": "Rzeczywisty moment wystąpienia incydentu. Jeśli nie jest znany, pozostaw puste; czas trwania licz od detectedAt albo z logów zgodnie z art. 3 ust. 1."
+    },
+    {
+      "subtype": "datetime",
+      "type": "datetime",
+      "key": "serviceUnavailableAt",
+      "label": "Moment pełnej lub częściowej niedostępności usługi",
+      "id": "Field_serviceUnavailableAt",
+      "use24h": true,
+      "timeSerializingFormat": "utc_offset",
+      "timeInterval": 1,
+      "dateLabel": "Data",
+      "timeLabel": "Godzina",
+      "layout": {
+        "row": "Row_serviceUnavailableAt",
+        "columns": null
+      },
+      "description": "Początek pomiaru serviceDowntimeHours. Uzupełnij, jeśli usługa stała się w pełni lub częściowo niedostępna."
     },
     {
       "label": "Opis zdarzenia",
@@ -118,7 +170,7 @@
       "key": "incidentAffectsCriticalFunction",
       "id": "Field_critical",
       "defaultValue": false,
-      "description": "Art. 3 pkt 22: zakłócenie istotnie wpływa na wyniki finansowe, bezpieczeństwo, ciągłość usług lub zgodność z zezwoleniem.",
+      "description": "Oznacz, jeśli dotknięta usługa ICT wspiera funkcję wcześniej zaklasyfikowaną przez bank jako krytyczną (DORA art. 3 pkt 22).",
       "layout": {
         "row": "Row_7",
         "columns": null
@@ -132,7 +184,8 @@
         "columns": null
       },
       "id": "Field_1f9zr9k",
-      "key": "incidentAffectsImportantFunction"
+      "key": "incidentAffectsImportantFunction",
+      "description": "Oznacz, jeśli dotknięta usługa ICT wspiera funkcję wcześniej zaklasyfikowaną przez bank jako istotną (DORA art. 3 pkt 22)."
     },
     {
       "label": "Usługa wymaga upoważnienia/rejestracji lub podlega nadzorowi organów",
@@ -179,7 +232,7 @@
       }
     },
     {
-      "label": "Liczba dotkniętych kontrahentów",
+      "label": "Liczba unikalnych dotkniętych kontrahentów finansowych dotkniętych incydentem",
       "type": "number",
       "key": "affectedCounterpartiesCount",
       "id": "Field_cps",
@@ -218,7 +271,7 @@
       }
     },
     {
-      "label": "Dotknięci klienci o dużym znaczeniu",
+      "label": "Dotknięci klienci istotni (art. 1 ust. 3)",
       "type": "checkbox",
       "key": "affectsKeyClients",
       "id": "Field_keyClients",
@@ -226,10 +279,11 @@
       "layout": {
         "row": "Row_11",
         "columns": null
-      }
+      },
+      "description": "Istotność oceniona na podstawie wpływu na cele biznesowe banku oraz potencjalnego wpływu na efektywność rynku."
     },
     {
-      "label": "Dotknięci kontrahenci o dużym znaczeniu",
+      "label": "Dotknięci kontrahenci finansowi istotni (art. 1 ust. 3)",
       "type": "checkbox",
       "key": "affectsKeyCounterparties",
       "id": "Field_keyCps",
@@ -237,7 +291,8 @@
       "layout": {
         "row": "Row_11",
         "columns": null
-      }
+      },
+      "description": "Istotność oceniona na podstawie wpływu na cele biznesowe banku oraz potencjalnego wpływu na efektywność rynku."
     },
     {
       "text": "**Skutki reputacyjne**",
@@ -249,7 +304,7 @@
       }
     },
     {
-      "label": "Incydent został opisany w mediach",
+      "label": "Incydent został opisany w mediach, należy zachować datę ich publikacji i źródło publikacji",
       "type": "checkbox",
       "key": "describedInMedia",
       "id": "Field_media",
@@ -260,7 +315,7 @@
       }
     },
     {
-      "label": "Incydent doprowadził do powtarzających się skarg",
+      "label": "Powtarzające się skargi dotyczące tego samego incydentu od różnych klientów lub kontrahentów finansowych, należy zachować ich liczbę, daty wpłynięcia i źródło skargi",
       "type": "checkbox",
       "key": "repeatedComplaints",
       "id": "Field_complaints",
@@ -268,10 +323,11 @@
       "layout": {
         "row": "Row_1j7rn01",
         "columns": null
-      }
+      },
+      "description": "Skargi dotyczą usług skierowanych do klienta lub krytycznych relacji biznesowych."
     },
     {
-      "label": "Brak możliwości spełnienia wymogów regulacyjnych",
+      "label": "Brak lub prawdopodobny brak zdolności spełnienia wymogów regulacyjnych",
       "type": "checkbox",
       "key": "regulatoryImpact",
       "id": "Field_regLoss",
@@ -279,17 +335,19 @@
       "layout": {
         "row": "Row_1j7rn01",
         "columns": null
-      }
+      },
+      "description": "Niezdolność lub prawdopodobna niezdolność wynika z incydentu."
     },
     {
-      "label": "Ryzyko utraty klientów z istotnym wpływem na działalność banku",
+      "label": "Prawdopodobna utrata klientów lub kontrahentów finansowych z istotnym wpływem na działalność",
       "type": "checkbox",
       "layout": {
         "row": "Row_1j7rn01",
         "columns": 8
       },
       "id": "Field_0yujmxf",
-      "key": "customerLoss"
+      "key": "customerLoss",
+      "description": "Oznacz, gdy utrata jest rzeczywista lub prawdopodobna i ma istotny wpływ na działalność banku."
     },
     {
       "text": "**Czasowe (lit. b) i geograficzne (lit. c)**",
@@ -312,7 +370,8 @@
       "layout": {
         "row": "Row_16",
         "columns": null
-      }
+      },
+      "description": "Czas od occurrenceAt do resolvedAt. Jeśli occurrenceAt jest nieznany, użyj detectedAt albo wiarygodnych logów; jeśli rozwiązanie nie jest jeszcze znane, podaj oszacowanie (2024/1772 art. 3 ust. 1)."
     },
     {
       "label": "Przerwa w świadczeniu usług (godz.)",
@@ -326,7 +385,8 @@
       "layout": {
         "row": "Row_16",
         "columns": null
-      }
+      },
+      "description": "Czas od serviceUnavailableAt do serviceRestoredAt: od pełnej lub częściowej niedostępności do przywrócenia regularnych działań na wcześniejszym poziomie; uwzględnij opóźnione dostarczenie usługi (2024/1772 art. 3 ust. 2)."
     },
     {
       "label": "Liczba państw członkowskich UE, których dotyczy",
@@ -339,7 +399,8 @@
       "layout": {
         "row": "Row_16",
         "columns": null
-      }
+      },
+      "description": "Liczba państw członkowskich, w których incydent miał wpływ. Oceniaj wpływ m.in. na klientów, kontrahentów finansowych, oddziały/grupę oraz infrastrukturę rynku finansowego lub dostawców (2024/1772 art. 4)."
     },
     {
       "text": "**Utrata danych (lit. d)**",
@@ -403,7 +464,8 @@
       "layout": {
         "row": "Row_20",
         "columns": null
-      }
+      },
+      "description": "Próg DORA art. 9 ust. 5 lit. b: skuteczny, złośliwy i nieuprawniony dostęp do sieci lub systemów informatycznych, który może prowadzić do utraty danych."
     },
     {
       "label": "Czy wpływ incydentu na dostępność, autentyczność, integralność lub poufność danych ma albo może mieć niekorzystny wpływ na realizację celów biznesowych banku lub jego zdolność do spełniania wymogów regulacyjnych?",
@@ -435,7 +497,8 @@
       "layout": {
         "row": "Row_22",
         "columns": null
-      }
+      },
+      "description": "Suma kwalifikowanych kosztów i strat poniesionych wskutek incydentu, bez odzyskanych środków. Wyłącz koszty bieżącej działalności, ulepszeń po incydencie i składki ubezpieczeniowe (2024/1772 art. 7)."
     },
     {
       "label": "Prawdopodobne koszty i straty (EUR)",
@@ -445,7 +508,30 @@
         "columns": null
       },
       "id": "Field_0p2kzgb",
-      "key": "probableCosts"
+      "key": "probableCosts",
+      "description": "Oszacowana suma kwalifikowanych kosztów i strat, które prawdopodobnie zostaną poniesione; stosuj kategorie z art. 7 (2024/1772 art. 7 i art. 9 ust. 6)."
+    },
+    {
+      "label": "Rozbicie poniesionych kosztów i strat",
+      "type": "textarea",
+      "key": "costBreakdown",
+      "id": "Field_costBreakdown",
+      "description": "Wypisz kategorię i kwotę ujętą w costs oraz źródło danych. Nie uwzględniaj odzyskanych środków.",
+      "layout": {
+        "row": "Row_costBreakdown",
+        "columns": null
+      }
+    },
+    {
+      "label": "Rozbicie szacowanych kosztów i strat",
+      "type": "textarea",
+      "key": "probableCostBreakdown",
+      "id": "Field_probableCostBreakdown",
+      "description": "Wypisz kategorię, szacowaną kwotę ujętą w probableCosts, podstawę szacunku i źródło danych.",
+      "layout": {
+        "row": "Row_probableCostBreakdown",
+        "columns": null
+      }
     },
     {
       "label": "Zarejestruj incydent",
