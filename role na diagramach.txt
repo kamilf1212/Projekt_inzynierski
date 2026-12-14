@@ -1,9 +1,9 @@
 Diagram BPMN – zarządzanie wymaganiami prawnymi
-1. Analityk prawny / Compliance Officer - analizuje przepisy DORA i akty wykonawcze, identyfikuje obowiązki prawne banku, określa, które przepisy dotyczą obsługi incydentów ICT.
-2. Analityk biznesowy / Analityk wymagań - Przekłada obowiązki prawne na wymagania systemowe. Tworzy wpisy w katalogu wymagań. Łączy przepisy z funkcjami systemu i kryteriami akceptacji.
-3. Architekt / Programista - Projektuje rozwiązanie techniczne. Implementuje funkcje rejestracji, klasyfikacji i raportowania incydentów. Uwzględnia wymagania dotyczące terminów, dowodów i historii działań.
-4. Tester / QA - Sprawdza, czy system realizuje wymagania. Wykonuje testy na danych symulowanych. Dokumentuje wyniki testów i niezgodności.
-5. Osoba zatwierdzająca - Zatwierdza wymagania i rozwiązanie. Podejmuje decyzję o akceptacji lub konieczności poprawek.
+1. Zespół prawny - analizuje przepisy DORA i akty wykonawcze, identyfikuje obowiązki prawne banku, określa, które przepisy dotyczą obsługi incydentów ICT.
+2. Analityk biznesowy - Przekłada obowiązki prawne na wymagania systemowe. Tworzy wpisy w katalogu wymagań. Łączy przepisy z funkcjami systemu i kryteriami akceptacji.
+3. Zespół IT - Projektuje rozwiązanie techniczne. Implementuje funkcje rejestracji, klasyfikacji i raportowania incydentów. Uwzględnia wymagania dotyczące terminów, dowodów i historii działań.
+4. Zespół testerów - Sprawdza, czy system realizuje wymagania. Wykonuje testy na danych symulowanych. Dokumentuje wyniki testów i niezgodności.
+5. Właściciel biznesowy (zatwierdzający) - Zatwierdza wymagania i rozwiązanie. Podejmuje decyzję o akceptacji lub konieczności poprawek.
 
 
 Diagram BPMN – obsługa incydentu ICT
