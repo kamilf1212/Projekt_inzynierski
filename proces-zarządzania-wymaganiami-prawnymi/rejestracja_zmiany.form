@@ -1,0 +1,949 @@
+{
+  "components": [
+    {
+      "text": "Formularz służy do udokumentowania zmiany regulacyjnej lub wymogu prawnego, ustalenia terminów oraz zaplanowania wdrożenia. Daty należy potwierdzić na podstawie oficjalnego aktu prawnego i jego przepisów przejściowych.",
+      "type": "text",
+      "id": "intro",
+      "layout": {
+        "row": "intro_row",
+        "columns": 12
+      }
+    },
+    {
+      "text": "1. Identyfikacja zmiany",
+      "type": "text",
+      "id": "sec_ident",
+      "layout": {
+        "row": "sec_ident_row",
+        "columns": 12
+      }
+    },
+    {
+      "label": "Identyfikator zmiany",
+      "type": "textfield",
+      "id": "changeId_field",
+      "key": "changeId",
+      "description": "Numer nadawany zgodnie z rejestrem zmian organizacji.",
+      "layout": {
+        "row": "changeId_field_row",
+        "columns": 12
+      },
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Nazwa zmiany",
+      "type": "textfield",
+      "id": "changeTitle_field",
+      "key": "changeTitle",
+      "description": "Krótki, jednoznaczny tytuł zmiany.",
+      "layout": {
+        "row": "changeTitle_field_row",
+        "columns": 12
+      },
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Nazwa aktu prawnego / regulacji",
+      "type": "textfield",
+      "id": "legalActName_field",
+      "key": "legalActName",
+      "description": "Np. Rozporządzenie (UE) 2022/2554 (DORA).",
+      "layout": {
+        "row": "legalActName_field_row",
+        "columns": 12
+      },
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Oznaczenie / numer aktu prawnego",
+      "type": "textfield",
+      "id": "legalActReference_field",
+      "key": "legalActReference",
+      "description": "Numer CELEX, Dz.U. UE, artykuł lub oznaczenie wytycznych.",
+      "layout": {
+        "row": "legalActReference_field_row",
+        "columns": 12
+      },
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Oficjalne źródło / URL",
+      "type": "textfield",
+      "id": "officialSourceUrl_field",
+      "key": "officialSourceUrl",
+      "description": "Preferowany EUR-Lex, Dziennik Urzędowy UE lub właściwy organ.",
+      "layout": {
+        "row": "officialSourceUrl_field_row",
+        "columns": 12
+      }
+    },
+    {
+      "label": "Rodzaj zmiany",
+      "values": [
+        {
+          "label": "Nowy akt prawny",
+          "value": "Nowy akt prawny"
+        },
+        {
+          "label": "Nowelizacja aktu",
+          "value": "Nowelizacja aktu"
+        },
+        {
+          "label": "RTS/ITS – standard techniczny",
+          "value": "RTS/ITS – standard techniczny"
+        },
+        {
+          "label": "Wytyczne / rekomendacje organu",
+          "value": "Wytyczne / rekomendacje organu"
+        },
+        {
+          "label": "Decyzja / komunikat nadzorczy",
+          "value": "Decyzja / komunikat nadzorczy"
+        },
+        {
+          "label": "Inne",
+          "value": "Inne"
+        }
+      ],
+      "type": "select",
+      "id": "changeType_field",
+      "key": "changeType",
+      "description": "Wybierz główną kategorię.",
+      "layout": {
+        "row": "changeType_field_row",
+        "columns": 12
+      },
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Przepisy / artykuły mające zastosowanie",
+      "type": "textfield",
+      "id": "articleReferences_field",
+      "key": "articleReferences",
+      "description": "Wskaż konkretne artykuły, ustępy i punkty.",
+      "layout": {
+        "row": "articleReferences_field_row",
+        "columns": 12
+      }
+    },
+    {
+      "label": "Opis wymogu i istoty zmiany",
+      "type": "textarea",
+      "id": "changeSummary_field",
+      "key": "changeSummary",
+      "description": "Opisz, co się zmienia i jaki obowiązek wynika z regulacji.",
+      "layout": {
+        "row": "changeSummary_field_row",
+        "columns": 12
+      },
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Osoba zgłaszająca / właściciel zmiany",
+      "type": "textfield",
+      "id": "changeOwner_field",
+      "key": "changeOwner",
+      "description": "Imię i nazwisko lub rola służbowa.",
+      "layout": {
+        "row": "changeOwner_field_row",
+        "columns": 12
+      },
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "subtype": "date",
+      "type": "datetime",
+      "id": "registrationDate_field",
+      "key": "registrationDate",
+      "description": "Data wprowadzenia pozycji do rejestru.",
+      "layout": {
+        "row": "registrationDate_field_row",
+        "columns": 12
+      },
+      "validate": {
+        "required": true
+      },
+      "dateLabel": "Data rejestracji zmiany",
+      "timeSerializingFormat": "utc_normalized"
+    },
+    {
+      "label": "Status analizy",
+      "values": [
+        {
+          "label": "Nowa",
+          "value": "Nowa"
+        },
+        {
+          "label": "W analizie",
+          "value": "W analizie"
+        },
+        {
+          "label": "Oczekuje na interpretację prawną",
+          "value": "Oczekuje na interpretację prawną"
+        },
+        {
+          "label": "Zatwierdzona do planowania",
+          "value": "Zatwierdzona do planowania"
+        },
+        {
+          "label": "Wdrożona",
+          "value": "Wdrożona"
+        },
+        {
+          "label": "Zamknięta",
+          "value": "Zamknięta"
+        },
+        {
+          "label": "Wstrzymana",
+          "value": "Wstrzymana"
+        }
+      ],
+      "type": "select",
+      "id": "changeStatus_field",
+      "key": "changeStatus",
+      "layout": {
+        "row": "changeStatus_field_row",
+        "columns": 12
+      }
+    },
+    {
+      "text": "2. Daty prawne i okresy przejściowe",
+      "type": "text",
+      "id": "sec_dates",
+      "layout": {
+        "row": "sec_dates_row",
+        "columns": 12
+      }
+    },
+    {
+      "subtype": "date",
+      "type": "datetime",
+      "id": "publicationDate_field",
+      "key": "publicationDate",
+      "description": "Data publikacji w Dzienniku Urzędowym / oficjalnym źródle.",
+      "layout": {
+        "row": "publicationDate_field_row",
+        "columns": 12
+      },
+      "dateLabel": "Data publikacji aktu",
+      "timeSerializingFormat": "utc_normalized"
+    },
+    {
+      "subtype": "date",
+      "type": "datetime",
+      "id": "entryIntoForceDate_field",
+      "key": "entryIntoForceDate",
+      "description": "Nie utożsamiać z datą rozpoczęcia stosowania.",
+      "layout": {
+        "row": "entryIntoForceDate_field_row",
+        "columns": 12
+      },
+      "validate": {
+        "required": true
+      },
+      "dateLabel": "Data wejścia w życie",
+      "timeSerializingFormat": "utc_normalized"
+    },
+    {
+      "subtype": "date",
+      "type": "datetime",
+      "id": "applicationStartDate_field",
+      "key": "applicationStartDate",
+      "description": "Od kiedy przepisy mają być stosowane do adresata.",
+      "layout": {
+        "row": "applicationStartDate_field_row",
+        "columns": 12
+      },
+      "dateLabel": "Data rozpoczęcia stosowania",
+      "timeSerializingFormat": "utc_normalized"
+    },
+    {
+      "label": "Data wejścia w życie i data rozpoczęcia stosowania są takie same",
+      "type": "checkbox",
+      "id": "sameEntryAndApplication_field",
+      "key": "sameEntryAndApplication",
+      "description": "Zaznacz wyłącznie po weryfikacji aktu.",
+      "layout": {
+        "row": "sameEntryAndApplication_field_row",
+        "columns": 12
+      }
+    },
+    {
+      "label": "Czy przewidziano okres przejściowy / odroczone stosowanie?",
+      "values": [
+        {
+          "label": "Tak",
+          "value": "Tak"
+        },
+        {
+          "label": "Nie",
+          "value": "Nie"
+        },
+        {
+          "label": "Nie ustalono – wymaga analizy",
+          "value": "Nie ustalono"
+        }
+      ],
+      "type": "radio",
+      "id": "transitionApplies_field",
+      "key": "transitionApplies",
+      "layout": {
+        "row": "transitionApplies_field_row",
+        "columns": 12
+      },
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "subtype": "date",
+      "type": "datetime",
+      "id": "transitionStartDate_field",
+      "key": "transitionStartDate",
+      "description": "Jeżeli dotyczy.",
+      "layout": {
+        "row": "transitionStartDate_field_row",
+        "columns": 12
+      },
+      "dateLabel": "Początek okresu przejściowego",
+      "timeSerializingFormat": "utc_normalized"
+    },
+    {
+      "subtype": "date",
+      "type": "datetime",
+      "id": "transitionEndDate_field",
+      "key": "transitionEndDate",
+      "description": "Jeżeli dotyczy; wskaż najpóźniejszy termin osiągnięcia zgodności.",
+      "layout": {
+        "row": "transitionEndDate_field_row",
+        "columns": 12
+      },
+      "dateLabel": "Koniec okresu przejściowego / termin graniczny",
+      "timeSerializingFormat": "utc_normalized"
+    },
+    {
+      "label": "Opis zasad okresu przejściowego",
+      "type": "textarea",
+      "id": "transitionRules_field",
+      "key": "transitionRules",
+      "description": "Opisz zakres podmiotowy/przedmiotowy, warunki, wyjątki i sposób liczenia terminu.",
+      "layout": {
+        "row": "transitionRules_field_row",
+        "columns": 12
+      }
+    },
+    {
+      "label": "Uzasadnienie i podstawa ustalenia dat",
+      "type": "textarea",
+      "id": "dateInterpretation_field",
+      "key": "dateInterpretation",
+      "description": "Wskaż przepis, motyw, akt zmieniający, Q&A lub stanowisko organu; wyjaśnij rozbieżności.",
+      "layout": {
+        "row": "dateInterpretation_field_row",
+        "columns": 12
+      },
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Osoba weryfikująca daty",
+      "type": "textfield",
+      "id": "dateVerifiedBy_field",
+      "key": "dateVerifiedBy",
+      "description": "Np. Compliance Officer / Legal Counsel.",
+      "layout": {
+        "row": "dateVerifiedBy_field_row",
+        "columns": 12
+      }
+    },
+    {
+      "subtype": "date",
+      "type": "datetime",
+      "id": "dateVerificationDate_field",
+      "key": "dateVerificationDate",
+      "layout": {
+        "row": "dateVerificationDate_field_row",
+        "columns": 12
+      },
+      "dateLabel": "Data weryfikacji dat",
+      "timeSerializingFormat": "utc_normalized"
+    },
+    {
+      "text": "3. Zakres i ocena wpływu na organizację",
+      "type": "text",
+      "id": "sec_scope",
+      "layout": {
+        "row": "sec_scope_row",
+        "columns": 12
+      }
+    },
+    {
+      "label": "Ocena zastosowania regulacji do organizacji",
+      "values": [
+        {
+          "label": "Ma zastosowanie",
+          "value": "Ma zastosowanie"
+        },
+        {
+          "label": "Ma zastosowanie częściowo",
+          "value": "Ma zastosowanie częściowo"
+        },
+        {
+          "label": "Nie ma zastosowania",
+          "value": "Nie ma zastosowania"
+        },
+        {
+          "label": "Wymaga opinii prawnej",
+          "value": "Wymaga opinii prawnej"
+        }
+      ],
+      "type": "select",
+      "id": "applicabilityAssessment_field",
+      "key": "applicabilityAssessment",
+      "layout": {
+        "row": "applicabilityAssessment_field_row",
+        "columns": 12
+      },
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Uzasadnienie oceny zastosowania",
+      "type": "textarea",
+      "id": "applicabilityRationale_field",
+      "key": "applicabilityRationale",
+      "description": "Uwzględnij status podmiotu, zakres działalności, proporcjonalność i ewentualne wyłączenia.",
+      "layout": {
+        "row": "applicabilityRationale_field_row",
+        "columns": 12
+      },
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Obszary objęte zmianą",
+      "values": [
+        {
+          "label": "Ład i zarządzanie ICT",
+          "value": "Ład i zarządzanie ICT"
+        },
+        {
+          "label": "Zarządzanie ryzykiem ICT",
+          "value": "Zarządzanie ryzykiem ICT"
+        },
+        {
+          "label": "Incydenty ICT i raportowanie",
+          "value": "Incydenty ICT i raportowanie"
+        },
+        {
+          "label": "Testowanie odporności cyfrowej",
+          "value": "Testowanie odporności cyfrowej"
+        },
+        {
+          "label": "Ryzyko dostawców ICT / umowy",
+          "value": "Ryzyko dostawców ICT / umowy"
+        },
+        {
+          "label": "Ciągłość działania i odtwarzanie",
+          "value": "Ciągłość działania i odtwarzanie"
+        },
+        {
+          "label": "Bezpieczeństwo informacji",
+          "value": "Bezpieczeństwo informacji"
+        },
+        {
+          "label": "Zarządzanie zmianą / SDLC",
+          "value": "Zarządzanie zmianą / SDLC"
+        },
+        {
+          "label": "Audyt / kontrola wewnętrzna",
+          "value": "Audyt / kontrola wewnętrzna"
+        },
+        {
+          "label": "Szkolenia i świadomość",
+          "value": "Szkolenia i świadomość"
+        },
+        {
+          "label": "Inne",
+          "value": "Inne"
+        }
+      ],
+      "type": "checklist",
+      "id": "affectedAreas_field",
+      "key": "affectedAreas",
+      "layout": {
+        "row": "affectedAreas_field_row",
+        "columns": 12
+      }
+    },
+    {
+      "label": "Dotknięte systemy, usługi i procesy",
+      "type": "textarea",
+      "id": "affectedSystemsProcesses_field",
+      "key": "affectedSystemsProcesses",
+      "description": "Wskaż właścicieli biznesowych i technicznych oraz zależności.",
+      "layout": {
+        "row": "affectedSystemsProcesses_field_row",
+        "columns": 12
+      }
+    },
+    {
+      "label": "Wstępny poziom wpływu",
+      "values": [
+        {
+          "label": "Niski",
+          "value": "Niski"
+        },
+        {
+          "label": "Średni",
+          "value": "Średni"
+        },
+        {
+          "label": "Wysoki",
+          "value": "Wysoki"
+        },
+        {
+          "label": "Krytyczny",
+          "value": "Krytyczny"
+        },
+        {
+          "label": "Do oceny",
+          "value": "Do oceny"
+        }
+      ],
+      "type": "select",
+      "id": "impactLevel_field",
+      "key": "impactLevel",
+      "layout": {
+        "row": "impactLevel_field_row",
+        "columns": 12
+      },
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Opis luki i wymaganych działań",
+      "type": "textarea",
+      "id": "impactAssessment_field",
+      "key": "impactAssessment",
+      "description": "Porównaj stan obecny z wymaganiem docelowym (analiza luk).",
+      "layout": {
+        "row": "impactAssessment_field_row",
+        "columns": 12
+      }
+    },
+    {
+      "label": "Zmiana wpływa na dostawcę zewnętrznego / usługę ICT",
+      "type": "checkbox",
+      "id": "thirdPartyImpact_field",
+      "key": "thirdPartyImpact",
+      "layout": {
+        "row": "thirdPartyImpact_field_row",
+        "columns": 12
+      }
+    },
+    {
+      "label": "Dostawcy i działania zależne",
+      "type": "textarea",
+      "id": "thirdPartyDetails_field",
+      "key": "thirdPartyDetails",
+      "description": "Np. zmiana umowy, SLA, dowody zgodności, testy, plan wyjścia.",
+      "layout": {
+        "row": "thirdPartyDetails_field_row",
+        "columns": 12
+      }
+    },
+    {
+      "text": "4. Plan wdrożenia i kontrola terminów",
+      "type": "text",
+      "id": "sec_plan",
+      "layout": {
+        "row": "sec_plan_row",
+        "columns": 12
+      }
+    },
+    {
+      "subtype": "date",
+      "type": "datetime",
+      "id": "internalTargetDate_field",
+      "key": "internalTargetDate",
+      "description": "Termin wewnętrzny powinien uwzględniać bufor przed terminem prawnym.",
+      "layout": {
+        "row": "internalTargetDate_field_row",
+        "columns": 12
+      },
+      "dateLabel": "Wewnętrzny termin osiągnięcia zgodności",
+      "timeSerializingFormat": "utc_normalized"
+    },
+    {
+      "subtype": "date",
+      "type": "datetime",
+      "id": "implementationStartDate_field",
+      "key": "implementationStartDate",
+      "layout": {
+        "row": "implementationStartDate_field_row",
+        "columns": 12
+      },
+      "dateLabel": "Planowana data rozpoczęcia wdrożenia",
+      "timeSerializingFormat": "utc_normalized"
+    },
+    {
+      "subtype": "date",
+      "type": "datetime",
+      "id": "implementationEndDate_field",
+      "key": "implementationEndDate",
+      "layout": {
+        "row": "implementationEndDate_field_row",
+        "columns": 12
+      },
+      "dateLabel": "Planowana data zakończenia wdrożenia",
+      "timeSerializingFormat": "utc_normalized"
+    },
+    {
+      "label": "Planowane działania / produkty prac",
+      "type": "textarea",
+      "id": "implementationActions_field",
+      "key": "implementationActions",
+      "description": "Np. aktualizacja polityk, procedur, kontroli, systemów, umów, testów i szkoleń.",
+      "layout": {
+        "row": "implementationActions_field_row",
+        "columns": 12
+      },
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Właściciel realizacji",
+      "type": "textfield",
+      "id": "actionOwner_field",
+      "key": "actionOwner",
+      "description": "Rola lub osoba odpowiedzialna za koordynację.",
+      "layout": {
+        "row": "actionOwner_field_row",
+        "columns": 12
+      },
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Jednostki wspierające",
+      "type": "textfield",
+      "id": "supportingUnits_field",
+      "key": "supportingUnits",
+      "description": "Np. Legal, Compliance, ICT, Risk, Procurement, Internal Audit.",
+      "layout": {
+        "row": "supportingUnits_field_row",
+        "columns": 12
+      }
+    },
+    {
+      "label": "Priorytet realizacji",
+      "values": [
+        {
+          "label": "P1 – krytyczny",
+          "value": "P1 – krytyczny"
+        },
+        {
+          "label": "P2 – wysoki",
+          "value": "P2 – wysoki"
+        },
+        {
+          "label": "P3 – normalny",
+          "value": "P3 – normalny"
+        },
+        {
+          "label": "P4 – niski",
+          "value": "P4 – niski"
+        }
+      ],
+      "type": "select",
+      "id": "priority_field",
+      "key": "priority",
+      "layout": {
+        "row": "priority_field_row",
+        "columns": 12
+      },
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Zależności, ryzyka i założenia",
+      "type": "textarea",
+      "id": "dependenciesRisks_field",
+      "key": "dependenciesRisks",
+      "description": "Np. zależność od dostawcy, budżetu, projektu IT, interpretacji organu.",
+      "layout": {
+        "row": "dependenciesRisks_field_row",
+        "columns": 12
+      }
+    },
+    {
+      "label": "Wymagane dowody realizacji",
+      "type": "textarea",
+      "id": "evidenceRequired_field",
+      "key": "evidenceRequired",
+      "description": "Np. zatwierdzone procedury, wyniki testów, umowy, protokoły, logi, szkolenia.",
+      "layout": {
+        "row": "evidenceRequired_field_row",
+        "columns": 12
+      }
+    },
+    {
+      "label": "Wymagany monitoring realizacji i przypomnienia o terminach",
+      "type": "checkbox",
+      "id": "monitoringRequired_field",
+      "key": "monitoringRequired",
+      "layout": {
+        "row": "monitoringRequired_field_row",
+        "columns": 12
+      }
+    },
+    {
+      "label": "Częstotliwość przeglądu",
+      "type": "textfield",
+      "id": "monitoringFrequency_field",
+      "key": "monitoringFrequency",
+      "description": "Np. co 2 tygodnie / miesięcznie.",
+      "layout": {
+        "row": "monitoringFrequency_field_row",
+        "columns": 12
+      }
+    },
+    {
+      "text": "5. Weryfikacja i zatwierdzenie",
+      "type": "text",
+      "id": "sec_approval",
+      "layout": {
+        "row": "sec_approval_row",
+        "columns": 12
+      }
+    },
+    {
+      "label": "Wynik weryfikacji prawnej",
+      "values": [
+        {
+          "label": "Pozytywna",
+          "value": "Pozytywna"
+        },
+        {
+          "label": "Pozytywna z uwagami",
+          "value": "Pozytywna z uwagami"
+        },
+        {
+          "label": "Negatywna",
+          "value": "Negatywna"
+        },
+        {
+          "label": "Nie wymaga / uzasadniono",
+          "value": "Nie wymaga / uzasadniono"
+        }
+      ],
+      "type": "select",
+      "id": "legalReviewResult_field",
+      "key": "legalReviewResult",
+      "layout": {
+        "row": "legalReviewResult_field_row",
+        "columns": 12
+      }
+    },
+    {
+      "label": "Weryfikujący prawnie",
+      "type": "textfield",
+      "id": "legalReviewer_field",
+      "key": "legalReviewer",
+      "description": "Imię i nazwisko / rola.",
+      "layout": {
+        "row": "legalReviewer_field_row",
+        "columns": 12
+      }
+    },
+    {
+      "subtype": "date",
+      "type": "datetime",
+      "id": "legalReviewDate_field",
+      "key": "legalReviewDate",
+      "layout": {
+        "row": "legalReviewDate_field_row",
+        "columns": 12
+      },
+      "dateLabel": "Data weryfikacji prawnej",
+      "timeSerializingFormat": "utc_normalized"
+    },
+    {
+      "label": "Wynik weryfikacji Compliance",
+      "values": [
+        {
+          "label": "Pozytywna",
+          "value": "Pozytywna"
+        },
+        {
+          "label": "Pozytywna z uwagami",
+          "value": "Pozytywna z uwagami"
+        },
+        {
+          "label": "Negatywna",
+          "value": "Negatywna"
+        },
+        {
+          "label": "Oczekuje",
+          "value": "Oczekuje"
+        }
+      ],
+      "type": "select",
+      "id": "complianceReviewResult_field",
+      "key": "complianceReviewResult",
+      "layout": {
+        "row": "complianceReviewResult_field_row",
+        "columns": 12
+      }
+    },
+    {
+      "label": "Weryfikujący Compliance",
+      "type": "textfield",
+      "id": "complianceReviewer_field",
+      "key": "complianceReviewer",
+      "description": "Imię i nazwisko / rola.",
+      "layout": {
+        "row": "complianceReviewer_field_row",
+        "columns": 12
+      }
+    },
+    {
+      "subtype": "date",
+      "type": "datetime",
+      "id": "complianceReviewDate_field",
+      "key": "complianceReviewDate",
+      "layout": {
+        "row": "complianceReviewDate_field_row",
+        "columns": 12
+      },
+      "dateLabel": "Data weryfikacji Compliance",
+      "timeSerializingFormat": "utc_normalized"
+    },
+    {
+      "label": "Decyzja zatwierdzającego",
+      "values": [
+        {
+          "label": "Zatwierdzono",
+          "value": "Zatwierdzono"
+        },
+        {
+          "label": "Zatwierdzono warunkowo",
+          "value": "Zatwierdzono warunkowo"
+        },
+        {
+          "label": "Do uzupełnienia",
+          "value": "Do uzupełnienia"
+        },
+        {
+          "label": "Odrzucono",
+          "value": "Odrzucono"
+        }
+      ],
+      "type": "select",
+      "id": "approvalDecision_field",
+      "key": "approvalDecision",
+      "layout": {
+        "row": "approvalDecision_field_row",
+        "columns": 12
+      },
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Osoba zatwierdzająca",
+      "type": "textfield",
+      "id": "approver_field",
+      "key": "approver",
+      "description": "Właściciel procesu / uprawniony organ.",
+      "layout": {
+        "row": "approver_field_row",
+        "columns": 12
+      }
+    },
+    {
+      "subtype": "date",
+      "type": "datetime",
+      "id": "approvalDate_field",
+      "key": "approvalDate",
+      "layout": {
+        "row": "approvalDate_field_row",
+        "columns": 12
+      },
+      "dateLabel": "Data zatwierdzenia",
+      "timeSerializingFormat": "utc_normalized"
+    },
+    {
+      "label": "Warunki zatwierdzenia / uwagi",
+      "type": "textarea",
+      "id": "approvalConditions_field",
+      "key": "approvalConditions",
+      "description": "Wskaż wymagane uzupełnienia, decyzje i terminy.",
+      "layout": {
+        "row": "approvalConditions_field_row",
+        "columns": 12
+      }
+    },
+    {
+      "label": "Dołączono kopię aktu / link / dowód źródłowy",
+      "type": "checkbox",
+      "id": "sourceEvidenceAttached_field",
+      "key": "sourceEvidenceAttached",
+      "layout": {
+        "row": "sourceEvidenceAttached_field_row",
+        "columns": 12
+      }
+    },
+    {
+      "label": "Daty zostały niezależnie zweryfikowane",
+      "type": "checkbox",
+      "id": "datesIndependentlyChecked_field",
+      "key": "datesIndependentlyChecked",
+      "layout": {
+        "row": "datesIndependentlyChecked_field_row",
+        "columns": 12
+      }
+    },
+    {
+      "label": "Utworzono powiązanie: przepis → wymaganie → kontrola / zadanie → dowód",
+      "type": "checkbox",
+      "id": "traceabilityCreated_field",
+      "key": "traceabilityCreated",
+      "layout": {
+        "row": "traceabilityCreated_field_row",
+        "columns": 12
+      }
+    }
+  ],
+  "type": "default",
+  "id": "rejestracja_zmiany_regulacyjnej",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.9.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.51.1"
+  },
+  "schemaVersion": 19
+}
