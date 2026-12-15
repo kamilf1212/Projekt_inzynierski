@@ -1,0 +1,37 @@
+{
+  "components": [
+    {
+      "type": "text",
+      "id": "Field_title_exceptionRequired",
+      "text": "# Ocena potrzeby danych produkcyjnych"
+    },
+    {
+      "type": "radio",
+      "id": "Field_exceptionRequired",
+      "key": "exceptionRequired",
+      "label": "Czy potrzebne są dane produkcyjne lub test na produkcji?",
+      "validate": {
+        "required": true
+      },
+      "values": [
+        {
+          "label": "Tak",
+          "value": "true"
+        },
+        {
+          "label": "Nie",
+          "value": "false"
+        }
+      ]
+    }
+  ],
+  "type": "default",
+  "id": "Form_ocena_potrzeby_danych_produkcyjnych",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.52.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "schemaVersion": 19
+}

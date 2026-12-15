@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_0vowzls" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.52.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.9.0">
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_0vowzls" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.52.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.9.0">
   <bpmn:collaboration id="Collaboration_04payxm">
     <bpmn:participant id="Participant_1mi3cn8" name="Bank" processRef="Process_00t8s0l" />
   </bpmn:collaboration>
@@ -82,6 +82,7 @@
     <bpmn:userTask id="Activity_18lhx3y" name="Decyzja nad zatwierdzeniem rozwiązania">
       <bpmn:extensionElements>
         <zeebe:userTask />
+        <zeebe:formDefinition formId="Form_1emljos" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_1voll6l</bpmn:incoming>
       <bpmn:incoming>Flow_1ltd9dc</bpmn:incoming>
@@ -99,6 +100,7 @@
     <bpmn:userTask id="Task_Weryfikacja" name="Weryfikacja wdrożenia w środowisku produkcyjnym">
       <bpmn:extensionElements>
         <zeebe:userTask />
+        <zeebe:formDefinition formId="Form_1j7rl9y" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_Wdrozenie_Weryf</bpmn:incoming>
       <bpmn:outgoing>Flow_1rsmves</bpmn:outgoing>
@@ -134,6 +136,7 @@
     <bpmn:userTask id="Activity_04f5wor" name="Ocena potrzeby danych produkcyjnych">
       <bpmn:extensionElements>
         <zeebe:userTask />
+        <zeebe:formDefinition formId="Form_ocena_potrzeby_danych_produkcyjnych" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_1ov0968</bpmn:incoming>
       <bpmn:outgoing>Flow_07nh6gq</bpmn:outgoing>
@@ -149,6 +152,7 @@
     <bpmn:userTask id="Task_Wniosek" name="Wniosek o wyjątek: dane produkcyjne lub test na produkcji">
       <bpmn:extensionElements>
         <zeebe:userTask />
+        <zeebe:formDefinition formId="Form_1fjblyo" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_DaneProd_Tak</bpmn:incoming>
       <bpmn:outgoing>Flow_Wniosek_Zatw</bpmn:outgoing>
@@ -156,6 +160,7 @@
     <bpmn:userTask id="Task_ZatwierdzenieWyjatku" name="Decyzja o wyjątku">
       <bpmn:extensionElements>
         <zeebe:userTask />
+        <zeebe:formDefinition formId="Form_1e1tpjq" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_Wniosek_Zatw</bpmn:incoming>
       <bpmn:outgoing>Flow_00tp22s</bpmn:outgoing>
@@ -195,19 +200,31 @@
     <bpmn:sequenceFlow id="Flow_11aopn7" sourceRef="Task_Dostawca" targetRef="Activity_1lpfss4" />
     <bpmn:sequenceFlow id="Flow_1pz7o4v" sourceRef="Activity_1lpfss4" targetRef="Activity_1io7plh" />
     <bpmn:sequenceFlow id="Flow_00tp22s" sourceRef="Task_ZatwierdzenieWyjatku" targetRef="Gateway_1m37yf6" />
-    <bpmn:sequenceFlow id="Flow_1voll6l" name="Nie" sourceRef="Gateway_1m37yf6" targetRef="Activity_18lhx3y" />
-    <bpmn:sequenceFlow id="Flow_05omf6l" name="Tak" sourceRef="Gateway_1m37yf6" targetRef="Activity_1en41fm" />
-    <bpmn:sequenceFlow id="Flow_1g0faxo" name="Nie" sourceRef="GW_DaneProd" targetRef="Activity_18lhx3y" />
+    <bpmn:sequenceFlow id="Flow_1voll6l" name="Nie" sourceRef="Gateway_1m37yf6" targetRef="Activity_18lhx3y">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=productionTestDecision = "rejected"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_05omf6l" name="Tak" sourceRef="Gateway_1m37yf6" targetRef="Activity_1en41fm">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=productionTestDecision = "approved"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_1g0faxo" name="Nie" sourceRef="GW_DaneProd" targetRef="Activity_18lhx3y">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=exceptionRequired = "false"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_1ltd9dc" sourceRef="Activity_1en41fm" targetRef="Activity_18lhx3y" />
     <bpmn:sequenceFlow id="Flow_Dec_GW" sourceRef="Activity_18lhx3y" targetRef="GW_Decyzja" />
     <bpmn:sequenceFlow id="Flow_Decyzja_PoprWym" name="Nie" sourceRef="GW_Decyzja" targetRef="Activity_1qgtgo2">
-      <bpmn:conditionExpression xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="bpmn:tFormalExpression">=decyzja = "poprawki wymagań"</bpmn:conditionExpression>
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=solutionDecision = "rejected"</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
-    <bpmn:sequenceFlow id="Flow_Decyzja_Akceptacja" name="Tak" sourceRef="GW_Decyzja" targetRef="Activity_1j4g3re" />
-    <bpmn:sequenceFlow id="Flow_134axdn" name="Tak" sourceRef="Gateway_0qptqsj" targetRef="Event_1tt5bac" />
+    <bpmn:sequenceFlow id="Flow_Decyzja_Akceptacja" name="Tak" sourceRef="GW_Decyzja" targetRef="Activity_1j4g3re">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=solutionDecision = "approved"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_134axdn" name="Tak" sourceRef="Gateway_0qptqsj" targetRef="Event_1tt5bac">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=verificationPassed="true"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_Wdrozenie_Weryf" sourceRef="Activity_1j4g3re" targetRef="Task_Weryfikacja" />
     <bpmn:sequenceFlow id="Flow_1rsmves" sourceRef="Task_Weryfikacja" targetRef="Gateway_0qptqsj" />
-    <bpmn:sequenceFlow id="Flow_00yi8v3" name="Nie" sourceRef="Gateway_0qptqsj" targetRef="Activity_0aaajmb" />
+    <bpmn:sequenceFlow id="Flow_00yi8v3" name="Nie" sourceRef="Gateway_0qptqsj" targetRef="Activity_0aaajmb">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=verificationPassed="false"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_0ewi4wr" sourceRef="Activity_170naqu" targetRef="Gateway_1fv1nhq" />
     <bpmn:sequenceFlow id="Flow_1huu1sg" name="Tak" sourceRef="Gateway_1fv1nhq" targetRef="Activity_1qgtgo2" />
     <bpmn:sequenceFlow id="Flow_13j76c7" sourceRef="Activity_1qgtgo2" targetRef="Activity_1op4tle" />
@@ -217,7 +234,7 @@
     <bpmn:sequenceFlow id="Flow_07nh6gq" sourceRef="Activity_04f5wor" targetRef="GW_DaneProd" />
     <bpmn:sequenceFlow id="Flow_126su1x" sourceRef="Task_PrzygotowanieTestow" targetRef="Activity_15fout5" />
     <bpmn:sequenceFlow id="Flow_DaneProd_Tak" name="Tak" sourceRef="GW_DaneProd" targetRef="Task_Wniosek">
-      <bpmn:conditionExpression xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="bpmn:tFormalExpression">=potrzebnyWyjatek = true</bpmn:conditionExpression>
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=exceptionRequired = "true"</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_Wniosek_Zatw" sourceRef="Task_Wniosek" targetRef="Task_ZatwierdzenieWyjatku" />
     <bpmn:sequenceFlow id="Flow_02yedrw" sourceRef="Activity_1io7plh" targetRef="Activity_170naqu" />
@@ -228,24 +245,24 @@
         <dc:Bounds x="158" y="180" width="3822" height="1382" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_0fcr6rp_di" bpmnElement="Lane_0fcr6rp" isHorizontal="true">
-        <dc:Bounds x="188" y="180" width="3792" height="262" />
-        <bpmndi:BPMNLabel />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_1qowz5q_di" bpmnElement="Lane_1qowz5q" isHorizontal="true">
-        <dc:Bounds x="188" y="442" width="3792" height="300" />
-        <bpmndi:BPMNLabel />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_1titb4l_di" bpmnElement="Lane_1titb4l" isHorizontal="true">
-        <dc:Bounds x="188" y="742" width="3792" height="240" />
+      <bpmndi:BPMNShape id="Lane_1yd5vnz_di" bpmnElement="Lane_1yd5vnz" isHorizontal="true">
+        <dc:Bounds x="188" y="1197" width="3792" height="365" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Lane_0seofoc_di" bpmnElement="Lane_0seofoc" isHorizontal="true">
         <dc:Bounds x="188" y="982" width="3792" height="215" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_1yd5vnz_di" bpmnElement="Lane_1yd5vnz" isHorizontal="true">
-        <dc:Bounds x="188" y="1197" width="3792" height="365" />
+      <bpmndi:BPMNShape id="Lane_1titb4l_di" bpmnElement="Lane_1titb4l" isHorizontal="true">
+        <dc:Bounds x="188" y="742" width="3792" height="240" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_1qowz5q_di" bpmnElement="Lane_1qowz5q" isHorizontal="true">
+        <dc:Bounds x="188" y="442" width="3792" height="300" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_0fcr6rp_di" bpmnElement="Lane_0fcr6rp" isHorizontal="true">
+        <dc:Bounds x="188" y="180" width="3792" height="262" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">

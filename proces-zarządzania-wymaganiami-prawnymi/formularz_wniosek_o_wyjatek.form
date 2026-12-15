@@ -1,0 +1,21 @@
+{
+  "components": [
+    {
+      "text": "# Wniosek o wyjątek: dane produkcyjne lub test na produkcji",
+      "type": "text",
+      "id": "Field_title_exceptionRequested",
+      "layout": {
+        "row": "Row_0no1fkw"
+      }
+    }
+  ],
+  "type": "default",
+  "id": "Form_1fjblyo",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.52.0"
+  },
+  "schemaVersion": 19
+}

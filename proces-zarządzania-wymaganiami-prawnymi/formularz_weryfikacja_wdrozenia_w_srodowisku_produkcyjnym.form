@@ -1,0 +1,36 @@
+{
+  "type": "default",
+  "id": "Form_1j7rl9y",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.52.0"
+  },
+  "components": [
+    {
+      "type": "text",
+      "id": "Field_title_verificationPassed",
+      "text": "# Weryfikacja wdrożenia w środowisku produkcyjnym"
+    },
+    {
+      "type": "radio",
+      "id": "Field_verificationPassed",
+      "key": "verificationPassed",
+      "label": "Czy weryfikacja zakończyła się pozytywnie?",
+      "validate": {
+        "required": true
+      },
+      "values": [
+        {
+          "label": "Tak",
+          "value": "true"
+        },
+        {
+          "label": "Nie",
+          "value": "false"
+        }
+      ]
+    }
+  ],
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0"
+}

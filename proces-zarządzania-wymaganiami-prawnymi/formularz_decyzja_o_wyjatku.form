@@ -1,0 +1,36 @@
+{
+  "type": "default",
+  "id": "Form_1e1tpjq",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.52.0"
+  },
+  "components": [
+    {
+      "type": "text",
+      "id": "Field_title_productionTestDecision",
+      "text": "# Decyzja o wyjątku"
+    },
+    {
+      "type": "radio",
+      "id": "Field_productionTestDecision",
+      "key": "productionTestDecision",
+      "label": "Czy decyzja pozwala na test w środowisku produkcyjnym?",
+      "validate": {
+        "required": true
+      },
+      "values": [
+        {
+          "label": "Tak",
+          "value": "approved"
+        },
+        {
+          "label": "Nie",
+          "value": "rejected"
+        }
+      ]
+    }
+  ],
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0"
+}

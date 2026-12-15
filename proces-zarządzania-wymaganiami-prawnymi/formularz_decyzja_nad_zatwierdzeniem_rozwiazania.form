@@ -1,0 +1,32 @@
+{
+  "type": "default",
+  "id": "Form_1emljos",
+  "components": [
+    {
+      "type": "text",
+      "id": "Field_title_solutionDecision",
+      "text": "# Decyzja nad zatwierdzeniem rozwiązania"
+    },
+    {
+      "type": "radio",
+      "id": "Field_solutionDecision",
+      "key": "solutionDecision",
+      "label": "Czy rozwiązanie zostało zatwierdzone?",
+      "validate": {
+        "required": true
+      },
+      "values": [
+        {
+          "label": "Tak",
+          "value": "approved"
+        },
+        {
+          "label": "Nie",
+          "value": "rejected"
+        }
+      ]
+    }
+  ],
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0"
+}
