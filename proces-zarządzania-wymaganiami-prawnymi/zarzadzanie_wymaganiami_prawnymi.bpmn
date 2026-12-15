@@ -49,6 +49,7 @@
     <bpmn:userTask id="Activity_1d6m3cb" name="Identyfikacja obowiązków wynikających z przepisu">
       <bpmn:extensionElements>
         <zeebe:userTask />
+        <zeebe:formDefinition formId="form_identyfikacja_obowiazkow" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_0hsjnlo</bpmn:incoming>
       <bpmn:outgoing>Flow_15ziio5</bpmn:outgoing>
