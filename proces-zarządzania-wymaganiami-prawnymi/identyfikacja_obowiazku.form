@@ -1,0 +1,59 @@
+{
+  "components": [
+    {
+      "text": "# Identyfikacja obowiązków prawnych",
+      "type": "text",
+      "layout": {
+        "row": "Row_109i3zf",
+        "columns": null
+      },
+      "id": "Field_02u6lhz"
+    },
+    {
+      "text": "Identyfikator zmiany: {{changeId}}\nNazwa zmiany: {{changeTitle}}\nNazwa aktu prawnego: {{legalActName}}\nOznaczenie / numer aktu prawnego: {{legalActReference}}",
+      "type": "text",
+      "layout": {
+        "row": "Row_1aarpxi",
+        "columns": null
+      },
+      "id": "Field_10eyvgr"
+    },
+    {
+      "label": "Przepisy / artykuły mające zastosowanie",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1bk15sk",
+        "columns": null
+      },
+      "id": "Field_0cslgxq",
+      "key": "articleReferences",
+      "description": "Wskaż konkretne artykuły, ustępy i punkty.",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Opis wymogu i istoty zmiany",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_09341am",
+        "columns": null
+      },
+      "id": "Field_1wd5sul",
+      "key": "changeSummary",
+      "description": "Opisz, co się zmienia i jaki obowiązek wynika z regulacji.",
+      "validate": {
+        "required": true
+      }
+    }
+  ],
+  "type": "default",
+  "id": "form_identyfikacja_obowiazkow1",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.9.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.51.1"
+  },
+  "schemaVersion": 19
+}
