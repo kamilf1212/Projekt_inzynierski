@@ -1,36 +1,285 @@
 {
+  "components": [
+    {
+      "text": "# Weryfikacja wdrożenia w środowisku produkcyjnym\nDokument weryfikacyjny zespołu testerów",
+      "type": "text",
+      "id": "Field_title_verificationPassed",
+      "layout": {
+        "row": "Row_11d57zz"
+      }
+    },
+    {
+      "text": "### 1. Identyfikacja zmiany\n**Identyfikator zmiany:** {{changeId}}\n\n**Nazwa zmiany:** {{changeTitle}}\n\n**Nazwa aktu prawnego:** {{legalActName}}\n\n**Oznaczenie / numer aktu:** {{legalActReference}}\n\n**Zatwierdzenie rozwiązania:** {{approverName}} ({{approverRole}}), {{decisionDate}}",
+      "type": "text",
+      "id": "Field_ident",
+      "layout": {
+        "row": "Row_1vtdyjy"
+      }
+    },
+    {
+      "text": "### 2. Wdrożenie produkcyjne",
+      "type": "text",
+      "id": "Field_deployHeader",
+      "layout": {
+        "row": "Row_1qr1bnd"
+      }
+    },
+    {
+      "label": "Identyfikator wdrożenia / wersja",
+      "type": "textfield",
+      "id": "Field_deploymentReference",
+      "key": "deploymentReference",
+      "description": "Np. numer zgłoszenia zmiany, wersja wdrożonego rozwiązania.",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "Row_03pxin2"
+      }
+    },
+    {
+      "subtype": "date",
+      "type": "datetime",
+      "id": "Field_deploymentDate",
+      "key": "deploymentDate",
+      "dateLabel": "Data wdrożenia",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "Row_0orb8hv"
+      }
+    },
+    {
+      "text": "### 3. Weryfikacja po wdrożeniu",
+      "type": "text",
+      "id": "Field_verifyHeader",
+      "layout": {
+        "row": "Row_03tj778"
+      }
+    },
+    {
+      "label": "Czy wdrożone rozwiązanie jest zgodne z rozwiązaniem zatwierdzonym?",
+      "values": [
+        {
+          "label": "Tak",
+          "value": "yes"
+        },
+        {
+          "label": "Nie",
+          "value": "no"
+        }
+      ],
+      "type": "radio",
+      "id": "Field_deployedAsApproved",
+      "key": "deployedAsApproved",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "Row_0pfe9zf"
+      }
+    },
+    {
+      "label": "Czy kryteria akceptacji zostały potwierdzone w środowisku produkcyjnym?",
+      "values": [
+        {
+          "label": "Tak",
+          "value": "yes"
+        },
+        {
+          "label": "Nie",
+          "value": "no"
+        }
+      ],
+      "type": "radio",
+      "id": "Field_successCriteriaConfirmed",
+      "key": "successCriteriaConfirmed",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "Row_0gdh4xy"
+      }
+    },
+    {
+      "label": "Czy testy po wdrożeniu zakończyły się wynikiem pozytywnym?",
+      "values": [
+        {
+          "label": "Tak",
+          "value": "yes"
+        },
+        {
+          "label": "Nie",
+          "value": "no"
+        }
+      ],
+      "type": "radio",
+      "id": "Field_postDeploymentTestsPassed",
+      "key": "postDeploymentTestsPassed",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "Row_13ktaga"
+      }
+    },
+    {
+      "label": "Czy podczas wdrożenia i weryfikacji nie wystąpiły odchylenia ani incydenty?",
+      "values": [
+        {
+          "label": "Tak",
+          "value": "yes"
+        },
+        {
+          "label": "Nie",
+          "value": "no"
+        }
+      ],
+      "type": "radio",
+      "id": "Field_noDeviations",
+      "key": "noDeviations",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "Row_0jn7bna"
+      }
+    },
+    {
+      "label": "Dokumentacja dowodowa",
+      "type": "textarea",
+      "id": "Field_verificationEvidence",
+      "key": "verificationEvidence",
+      "description": "Wskaż dowody z weryfikacji: raport z testów, logi, protokół wdrożenia (nazwa, wersja, lokalizacja).",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "Row_1lhff81"
+      }
+    },
+    {
+      "text": "### 4. Wynik weryfikacji",
+      "type": "text",
+      "id": "Field_resultHeader",
+      "layout": {
+        "row": "Row_0385d54"
+      }
+    },
+    {
+      "computeOn": "change",
+      "type": "expression",
+      "id": "Field_verificationPassed",
+      "key": "verificationPassed",
+      "expression": "=if deployedAsApproved = null or successCriteriaConfirmed = null or postDeploymentTestsPassed = null or noDeviations = null then null else if deployedAsApproved = \"yes\" and successCriteriaConfirmed = \"yes\" and postDeploymentTestsPassed = \"yes\" and noDeviations = \"yes\" then \"true\" else \"false\"",
+      "layout": {
+        "row": "Row_0o4wdph"
+      }
+    },
+    {
+      "text": "**Wynik weryfikacji: POZYTYWNY.** Wszystkie kryteria zostały spełnione, a wymaganie uznaje się za zrealizowane.",
+      "type": "text",
+      "id": "Field_resultPositive",
+      "conditional": {
+        "hide": "=verificationPassed != \"true\""
+      },
+      "layout": {
+        "row": "Row_0f99zk7"
+      }
+    },
+    {
+      "text": "**Wynik weryfikacji: NEGATYWNY.** Co najmniej jedno kryterium nie zostało spełnione. Opisz odchylenia poniżej. Zmiana zostanie wycofana awaryjnie.",
+      "type": "text",
+      "id": "Field_resultNegative",
+      "conditional": {
+        "hide": "=verificationPassed != \"false\""
+      },
+      "layout": {
+        "row": "Row_00n48l6"
+      }
+    },
+    {
+      "label": "Podsumowanie weryfikacji",
+      "type": "textarea",
+      "id": "Field_verificationSummary",
+      "key": "verificationSummary",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "Row_1y5v762"
+      }
+    },
+    {
+      "label": "Opis odchyleń",
+      "type": "textarea",
+      "id": "Field_deviationsDescription",
+      "key": "deviationsDescription",
+      "description": "Co nie zostało spełnione i jaka jest przyczyna. Opis przekazywany do awaryjnego wycofania zmian.",
+      "validate": {
+        "required": true
+      },
+      "conditional": {
+        "hide": "=verificationPassed != \"false\""
+      },
+      "layout": {
+        "row": "Row_1q2xriq"
+      }
+    },
+    {
+      "text": "### 5. Weryfikujący",
+      "type": "text",
+      "id": "Field_verifierHeader",
+      "layout": {
+        "row": "Row_1hwxmg5"
+      }
+    },
+    {
+      "label": "Imię i nazwisko",
+      "type": "textfield",
+      "id": "Field_verifierName",
+      "key": "verifierName",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "Row_026ikxb"
+      }
+    },
+    {
+      "label": "Rola / stanowisko",
+      "type": "textfield",
+      "id": "Field_verifierRole",
+      "key": "verifierRole",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "Row_04f535r"
+      }
+    },
+    {
+      "subtype": "date",
+      "type": "datetime",
+      "id": "Field_verificationDate",
+      "key": "verificationDate",
+      "dateLabel": "Data weryfikacji",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "Row_0xe6kn9"
+      }
+    }
+  ],
   "type": "default",
   "id": "Form_1j7rl9y",
   "exporter": {
     "name": "Camunda Modeler",
     "version": "5.52.0"
   },
-  "components": [
-    {
-      "type": "text",
-      "id": "Field_title_verificationPassed",
-      "text": "# Weryfikacja wdrożenia w środowisku produkcyjnym"
-    },
-    {
-      "type": "radio",
-      "id": "Field_verificationPassed",
-      "key": "verificationPassed",
-      "label": "Czy weryfikacja zakończyła się pozytywnie?",
-      "validate": {
-        "required": true
-      },
-      "values": [
-        {
-          "label": "Tak",
-          "value": "true"
-        },
-        {
-          "label": "Nie",
-          "value": "false"
-        }
-      ]
-    }
-  ],
   "executionPlatform": "Camunda Platform",
-  "executionPlatformVersion": "7.24.0"
+  "executionPlatformVersion": "7.24.0",
+  "schemaVersion": 19
 }

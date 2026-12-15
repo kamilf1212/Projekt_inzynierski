@@ -1,18 +1,12 @@
 {
   "components": [
     {
+      "text": "# Ocena potrzeby wykorzystania danych produkcyjnych",
       "type": "text",
-      "id": "Field_title_exceptionRequired",
-      "text": "# Ocena potrzeby danych produkcyjnych"
+      "id": "Field_title_exceptionRequired"
     },
     {
-      "type": "radio",
-      "id": "Field_exceptionRequired",
-      "key": "exceptionRequired",
       "label": "Czy potrzebne są dane produkcyjne lub test na produkcji?",
-      "validate": {
-        "required": true
-      },
       "values": [
         {
           "label": "Tak",
@@ -22,7 +16,13 @@
           "label": "Nie",
           "value": "false"
         }
-      ]
+      ],
+      "type": "radio",
+      "id": "Field_exceptionRequired",
+      "key": "exceptionRequired",
+      "validate": {
+        "required": true
+      }
     }
   ],
   "type": "default",

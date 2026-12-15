@@ -1,11 +1,124 @@
 {
   "components": [
     {
-      "text": "# Wniosek o wyjątek: dane produkcyjne lub test na produkcji",
+      "text": "# Wniosek o udzielenie wyjątku\n### Użycie danych produkcyjnych lub test w środowisku produkcyjnym",
       "type": "text",
-      "id": "Field_title_exceptionRequested",
+      "id": "Field_title",
       "layout": {
-        "row": "Row_0no1fkw"
+        "row": "Row_0mq72m3"
+      }
+    },
+    {
+      "text": "### Dane aktu prawnego, będącego podstawą testowanego rozwiązania\n**Nazwa aktu prawnego:** {{legalActName}}\n\n**Oznaczenie / numer aktu:** {{legalActReference}}",
+      "type": "text",
+      "id": "Field_legalAct",
+      "layout": {
+        "row": "Row_1w6exby"
+      }
+    },
+    {
+      "label": "Rodzaj wyjątku",
+      "values": [
+        {
+          "label": "Dane produkcyjne w testach",
+          "value": "Dane produkcyjne w testach"
+        },
+        {
+          "label": "Test w środowisku produkcyjnym",
+          "value": "Test w środowisku produkcyjnym"
+        },
+        {
+          "label": "Dane produkcyjne i test w środowisku produkcyjnym",
+          "value": "Dane produkcyjne i test w środowisku produkcyjnym"
+        }
+      ],
+      "type": "radio",
+      "id": "Field_exceptionType",
+      "key": "exceptionType",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "Row_0iu9gkh"
+      }
+    },
+    {
+      "label": "Uzasadnienie (dlaczego dane zanonimizowane i środowisko testowe nie wystarczają)",
+      "type": "textarea",
+      "id": "Field_justification",
+      "key": "exceptionJustification",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "Row_1qfdos5"
+      }
+    },
+    {
+      "label": "Zakres danych i/lub testów",
+      "type": "textarea",
+      "id": "Field_scope",
+      "key": "exceptionScope",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "Row_041k47l"
+      }
+    },
+    {
+      "subtype": "date",
+      "type": "datetime",
+      "id": "Field_dateFrom",
+      "key": "plannedStartDate",
+      "dateLabel": "Planowany termin wykorzystania danych: od",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "Row_10pt4li"
+      }
+    },
+    {
+      "subtype": "date",
+      "type": "datetime",
+      "id": "Field_dateTo",
+      "key": "plannedEndDate",
+      "dateLabel": "Planowany termin wykorzystania danych: do",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "Row_1k4uytw"
+      }
+    },
+    {
+      "label": "Zabezpieczenia (np. ograniczony dostęp, logowanie, usunięcie danych po testach)",
+      "type": "textarea",
+      "id": "Field_safeguards",
+      "key": "safeguards",
+      "layout": {
+        "row": "Row_0uytpbu"
+      }
+    },
+    {
+      "label": "Wnioskodawca",
+      "type": "textfield",
+      "id": "Field_requester",
+      "key": "requesterName",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "Row_06oxzin"
+      }
+    },
+    {
+      "text": "**Załączniki:** do wniosku należy dołączyć dokumenty z wcześniejszych kroków procesu: wymagania projektowe i metody weryfikacji rezultatów, projekt rozwiązania i awaryjny plan wycofania zmian oraz wyniki testów w środowisku nieprodukcyjnym.",
+      "type": "text",
+      "id": "Field_attachmentsNote",
+      "layout": {
+        "row": "Row_0enmcmp"
       }
     }
   ],
