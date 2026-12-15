@@ -1,0 +1,425 @@
+{
+  "components": [
+    {
+      "text": "# Identyfikacja obowiązków prawnych",
+      "type": "text",
+      "layout": {
+        "row": "Row_1kb0pir",
+        "columns": null
+      },
+      "id": "Field_0juyt9p"
+    },
+    {
+      "text": "Identyfikator zmiany: {{changeId}}\nNazwa zmiany: {{changeTitle}}\nNazwa aktu prawnego: {{legalActName}}\nOznaczenie / numer aktu prawnego: {{legalActReference}}",
+      "type": "text",
+      "layout": {
+        "row": "Row_077lmw8",
+        "columns": 12
+      },
+      "id": "Field_1lcnbc1"
+    },
+    {
+      "label": "Przepisy / artykuły mające zastosowanie",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1e4yai1",
+        "columns": 12
+      },
+      "id": "Field_14ees3b",
+      "key": "articleReferences",
+      "description": "Wskaż konkretne artykuły, ustępy i punkty.",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Opis wymogu i istoty zmiany",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_1amlu0h",
+        "columns": 12
+      },
+      "id": "Field_16zh4hr",
+      "key": "changeSummary",
+      "validate": {
+        "required": true
+      },
+      "description": "Opisz, co się zmienia i jaki obowiązek wynika z regulacji."
+    },
+    {
+      "label": "Ocena zastosowania regulacji do organizacji",
+      "values": [
+        {
+          "label": "Ma zastosowanie",
+          "value": "Ma zastosowanie"
+        },
+        {
+          "label": "Ma zastosowanie częściowo",
+          "value": "Ma zastosowanie częściowo"
+        },
+        {
+          "label": "Nie ma zastosowania",
+          "value": "Nie ma zastosowania"
+        },
+        {
+          "label": "Wymaga opinii prawnej",
+          "value": "Wymaga opinii prawnej"
+        }
+      ],
+      "type": "select",
+      "id": "applicabilityAssessment_field",
+      "key": "applicabilityAssessment",
+      "layout": {
+        "row": "applicabilityAssessment_field_row",
+        "columns": 12
+      },
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Uzasadnienie oceny zastosowania",
+      "type": "textarea",
+      "id": "applicabilityRationale_field",
+      "key": "applicabilityRationale",
+      "description": "Uwzględnij status podmiotu, zakres działalności, proporcjonalność i ewentualne wyłączenia.",
+      "layout": {
+        "row": "applicabilityRationale_field_row",
+        "columns": 12
+      },
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Obszary objęte zmianą",
+      "values": [
+        {
+          "label": "Ład i zarządzanie ICT",
+          "value": "Ład i zarządzanie ICT"
+        },
+        {
+          "label": "Zarządzanie ryzykiem ICT",
+          "value": "Zarządzanie ryzykiem ICT"
+        },
+        {
+          "label": "Incydenty ICT i raportowanie",
+          "value": "Incydenty ICT i raportowanie"
+        },
+        {
+          "label": "Testowanie odporności cyfrowej",
+          "value": "Testowanie odporności cyfrowej"
+        },
+        {
+          "label": "Ryzyko dostawców ICT / umowy",
+          "value": "Ryzyko dostawców ICT / umowy"
+        },
+        {
+          "label": "Ciągłość działania i odtwarzanie",
+          "value": "Ciągłość działania i odtwarzanie"
+        },
+        {
+          "label": "Bezpieczeństwo informacji",
+          "value": "Bezpieczeństwo informacji"
+        },
+        {
+          "label": "Zarządzanie zmianą / SDLC",
+          "value": "Zarządzanie zmianą / SDLC"
+        },
+        {
+          "label": "Audyt / kontrola wewnętrzna",
+          "value": "Audyt / kontrola wewnętrzna"
+        },
+        {
+          "label": "Szkolenia i świadomość",
+          "value": "Szkolenia i świadomość"
+        },
+        {
+          "label": "Inne",
+          "value": "Inne"
+        }
+      ],
+      "type": "checklist",
+      "id": "affectedAreas_field",
+      "key": "affectedAreas",
+      "layout": {
+        "row": "affectedAreas_field_row",
+        "columns": 12
+      }
+    },
+    {
+      "label": "Dotknięte systemy, usługi i procesy",
+      "type": "textarea",
+      "id": "affectedSystemsProcesses_field",
+      "key": "affectedSystemsProcesses",
+      "description": "Wskaż właścicieli biznesowych i technicznych oraz zależności.",
+      "layout": {
+        "row": "affectedSystemsProcesses_field_row",
+        "columns": 12
+      }
+    },
+    {
+      "label": "Wstępny poziom wpływu",
+      "values": [
+        {
+          "label": "Niski",
+          "value": "Niski"
+        },
+        {
+          "label": "Średni",
+          "value": "Średni"
+        },
+        {
+          "label": "Wysoki",
+          "value": "Wysoki"
+        },
+        {
+          "label": "Krytyczny",
+          "value": "Krytyczny"
+        },
+        {
+          "label": "Do oceny",
+          "value": "Do oceny"
+        }
+      ],
+      "type": "select",
+      "id": "impactLevel_field",
+      "key": "impactLevel",
+      "layout": {
+        "row": "impactLevel_field_row",
+        "columns": 12
+      },
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Opis luki i wymaganych działań",
+      "type": "textarea",
+      "id": "impactAssessment_field",
+      "key": "impactAssessment",
+      "description": "Porównaj stan obecny z wymaganiem docelowym (analiza luk).",
+      "layout": {
+        "row": "impactAssessment_field_row",
+        "columns": 12
+      }
+    },
+    {
+      "label": "Zmiana wpływa na dostawcę zewnętrznego / usługę ICT",
+      "type": "checkbox",
+      "id": "thirdPartyImpact_field",
+      "key": "thirdPartyImpact",
+      "layout": {
+        "row": "thirdPartyImpact_field_row",
+        "columns": 12
+      }
+    },
+    {
+      "label": "Dostawcy i działania zależne",
+      "type": "textarea",
+      "id": "thirdPartyDetails_field",
+      "key": "thirdPartyDetails",
+      "description": "Np. zmiana umowy, SLA, dowody zgodności, testy, plan wyjścia.",
+      "layout": {
+        "row": "thirdPartyDetails_field_row",
+        "columns": 12
+      }
+    },
+    {
+      "text": "### Plan wdrożenia i kontrola terminów",
+      "type": "text",
+      "id": "sec_plan",
+      "layout": {
+        "row": "sec_plan_row",
+        "columns": 12
+      }
+    },
+    {
+      "subtype": "date",
+      "type": "datetime",
+      "id": "internalTargetDate_field",
+      "key": "internalTargetDate",
+      "description": "Termin wewnętrzny powinien uwzględniać bufor przed terminem prawnym.",
+      "layout": {
+        "row": "internalTargetDate_field_row",
+        "columns": 12
+      },
+      "dateLabel": "Wewnętrzny termin osiągnięcia zgodności",
+      "timeSerializingFormat": "utc_normalized"
+    },
+    {
+      "subtype": "date",
+      "type": "datetime",
+      "id": "implementationStartDate_field",
+      "key": "implementationStartDate",
+      "layout": {
+        "row": "implementationStartDate_field_row",
+        "columns": 12
+      },
+      "dateLabel": "Planowana data rozpoczęcia wdrożenia",
+      "timeSerializingFormat": "utc_normalized"
+    },
+    {
+      "subtype": "date",
+      "type": "datetime",
+      "id": "implementationEndDate_field",
+      "key": "implementationEndDate",
+      "layout": {
+        "row": "implementationEndDate_field_row",
+        "columns": 12
+      },
+      "dateLabel": "Planowana data zakończenia wdrożenia",
+      "timeSerializingFormat": "utc_normalized"
+    },
+    {
+      "label": "Planowane działania / produkty prac",
+      "type": "textarea",
+      "id": "implementationActions_field",
+      "key": "implementationActions",
+      "description": "Np. aktualizacja polityk, procedur, kontroli, systemów, umów, testów i szkoleń.",
+      "layout": {
+        "row": "implementationActions_field_row",
+        "columns": 12
+      },
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Jednostki wspierające",
+      "type": "textfield",
+      "id": "supportingUnits_field",
+      "key": "supportingUnits",
+      "description": "Np. Legal, Compliance, ICT, Risk, Procurement, Internal Audit.",
+      "layout": {
+        "row": "supportingUnits_field_row",
+        "columns": 12
+      }
+    },
+    {
+      "label": "Priorytet realizacji",
+      "values": [
+        {
+          "label": "P1 – krytyczny",
+          "value": "P1 – krytyczny"
+        },
+        {
+          "label": "P2 – wysoki",
+          "value": "P2 – wysoki"
+        },
+        {
+          "label": "P3 – normalny",
+          "value": "P3 – normalny"
+        },
+        {
+          "label": "P4 – niski",
+          "value": "P4 – niski"
+        }
+      ],
+      "type": "select",
+      "id": "priority_field",
+      "key": "priority",
+      "layout": {
+        "row": "priority_field_row",
+        "columns": 12
+      },
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Zależności, ryzyka i założenia",
+      "type": "textarea",
+      "id": "dependenciesRisks_field",
+      "key": "dependenciesRisks",
+      "description": "Np. zależność od dostawcy, budżetu, projektu IT, interpretacji organu.",
+      "layout": {
+        "row": "dependenciesRisks_field_row",
+        "columns": 12
+      }
+    },
+    {
+      "label": "Wymagane dowody realizacji",
+      "type": "textarea",
+      "id": "evidenceRequired_field",
+      "key": "evidenceRequired",
+      "description": "Np. zatwierdzone procedury, wyniki testów, umowy, protokoły, logi, szkolenia.",
+      "layout": {
+        "row": "evidenceRequired_field_row",
+        "columns": 12
+      }
+    },
+    {
+      "label": "Wymagany monitoring realizacji i przypomnienia o terminach",
+      "type": "checkbox",
+      "id": "monitoringRequired_field",
+      "key": "monitoringRequired",
+      "layout": {
+        "row": "monitoringRequired_field_row",
+        "columns": 12
+      }
+    },
+    {
+      "label": "Częstotliwość przeglądu",
+      "type": "textfield",
+      "id": "monitoringFrequency_field",
+      "key": "monitoringFrequency",
+      "description": "Np. co 2 tygodnie / miesięcznie.",
+      "layout": {
+        "row": "monitoringFrequency_field_row",
+        "columns": 12
+      }
+    },
+    {
+      "text": "### Zatwierdzenie",
+      "type": "text",
+      "id": "sec_approval",
+      "layout": {
+        "row": "sec_approval_row",
+        "columns": 12
+      }
+    },
+    {
+      "label": "Osoba zatwierdzająca identyfikacje",
+      "type": "textfield",
+      "id": "legalReviewer_field",
+      "key": "legalReviewer",
+      "description": "Imię i nazwisko",
+      "layout": {
+        "row": "legalReviewer_field_row",
+        "columns": 12
+      }
+    },
+    {
+      "subtype": "date",
+      "type": "datetime",
+      "id": "approvalDate_field",
+      "key": "approvalDate",
+      "layout": {
+        "row": "approvalDate_field_row",
+        "columns": 12
+      },
+      "dateLabel": "Data zatwierdzenia",
+      "timeSerializingFormat": "utc_normalized"
+    },
+    {
+      "label": "Uwagi",
+      "type": "textarea",
+      "id": "approvalConditions_field",
+      "key": "approvalConditions",
+      "layout": {
+        "row": "approvalConditions_field_row",
+        "columns": 12
+      }
+    }
+  ],
+  "type": "default",
+  "id": "form_identyfikacja_obowiazkow",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.9.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.51.1"
+  },
+  "schemaVersion": 19
+}
