@@ -1,0 +1,88 @@
+{
+  "components": [
+    {
+      "text": "# Zatwierdzenie wymagań projektowych",
+      "type": "text",
+      "id": "s5",
+      "layout": {
+        "row": "s5_row",
+        "columns": 12
+      }
+    },
+    {
+      "label": "Decyzja",
+      "values": [
+        {
+          "label": "Zatwierdzono",
+          "value": "Zatwierdzono"
+        },
+        {
+          "label": "Odrzucono",
+          "value": "Odrzucono"
+        }
+      ],
+      "type": "select",
+      "id": "decision_field",
+      "layout": {
+        "row": "decision_field_row",
+        "columns": 12
+      },
+      "key": "decision",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Uzasadnienie decyzji",
+      "type": "textarea",
+      "id": "decisionJustification_field",
+      "layout": {
+        "row": "decisionJustification_field_row",
+        "columns": 12
+      },
+      "key": "decisionJustification",
+      "description": "Wyjaśnij, dlaczego wymaganie przyjęto, odrzucono lub skierowano do uzupełnienia. Odnieś się do zgodności, ryzyka, kosztu, wykonalności i priorytetu.",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "subtype": "date",
+      "type": "datetime",
+      "id": "actionDueDate_field",
+      "layout": {
+        "row": "actionDueDate_field_row",
+        "columns": 12
+      },
+      "key": "actionDueDate",
+      "label": "Termin realizacji działań następczych",
+      "timeSerializingFormat": "utc_normalized",
+      "dateLabel": "Data wydania decyzji",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Osoba podejmująca decyzję",
+      "type": "textfield",
+      "id": "decisionMadeBy_field",
+      "layout": {
+        "row": "decisionMadeBy_field_row",
+        "columns": 12
+      },
+      "key": "decisionMadeBy",
+      "validate": {
+        "required": true
+      }
+    }
+  ],
+  "type": "default",
+  "id": "form_decyzja_nad_wymaganiami_projektowymi",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "schemaVersion": 19,
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.51.1"
+  }
+}
