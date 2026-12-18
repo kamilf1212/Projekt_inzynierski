@@ -300,20 +300,20 @@
       "label": "Priorytet realizacji",
       "values": [
         {
-          "label": "P1 – krytyczny",
-          "value": "P1 – krytyczny"
+          "label": "P1 - krytyczny",
+          "value": "P1 - krytyczny"
         },
         {
-          "label": "P2 – wysoki",
-          "value": "P2 – wysoki"
+          "label": "P2 - wysoki",
+          "value": "P2 - wysoki"
         },
         {
-          "label": "P3 – normalny",
-          "value": "P3 – normalny"
+          "label": "P3 - normalny",
+          "value": "P3 - normalny"
         },
         {
-          "label": "P4 – niski",
-          "value": "P4 – niski"
+          "label": "P4 - niski",
+          "value": "P4 - niski"
         }
       ],
       "type": "select",
