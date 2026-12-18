@@ -278,6 +278,9 @@
       "layout": {
         "row": "dateVerifiedBy_field_row",
         "columns": 12
+      },
+      "validate": {
+        "required": true
       }
     }
   ],

@@ -388,6 +388,9 @@
       "layout": {
         "row": "legalReviewer_field_row",
         "columns": 12
+      },
+      "validate": {
+        "required": true
       }
     },
     {
@@ -400,7 +403,10 @@
         "columns": 12
       },
       "dateLabel": "Data zatwierdzenia",
-      "timeSerializingFormat": "utc_normalized"
+      "timeSerializingFormat": "utc_normalized",
+      "validate": {
+        "required": true
+      }
     },
     {
       "label": "Uwagi",
