@@ -27,11 +27,11 @@
   ],
   "type": "default",
   "id": "Form_ocena_potrzeby_danych_produkcyjnych",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "schemaVersion": 19,
   "exporter": {
     "name": "Camunda Modeler",
-    "version": "5.52.0"
-  },
-  "executionPlatform": "Camunda Platform",
-  "executionPlatformVersion": "7.24.0",
-  "schemaVersion": 19
+    "version": "5.51.1"
+  }
 }
