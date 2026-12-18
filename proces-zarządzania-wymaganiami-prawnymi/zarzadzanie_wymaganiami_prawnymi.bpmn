@@ -113,11 +113,13 @@
       <bpmn:outgoing>Flow_1t7xver</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:manualTask id="Activity_1op4tle" name="Implementacja w środowisku testowym">
+      <bpmn:documentation>Testy pomagają zapewnić niezawodność rozwiązań - Site Reliability Engineering: How Google Runs Production Systems strona 184</bpmn:documentation>
       <bpmn:incoming>Flow_13j76c7</bpmn:incoming>
       <bpmn:incoming>Flow_05sn760</bpmn:incoming>
       <bpmn:outgoing>Flow_Impl_Testy</bpmn:outgoing>
     </bpmn:manualTask>
     <bpmn:manualTask id="Activity_1qgtgo2" name="Projekt rozwiązania i awaryjny plan wycofania zmian">
+      <bpmn:documentation>Nieprzygotowanie planu wycofania zmian może powodować przedłużenie się ewentualnych awarii - Site Reliability Engineering: How Google Runs Production Systems Rozdział 13 strona 153</bpmn:documentation>
       <bpmn:incoming>Flow_1huu1sg</bpmn:incoming>
       <bpmn:incoming>Flow_Decyzja_PoprWym</bpmn:incoming>
       <bpmn:outgoing>Flow_13j76c7</bpmn:outgoing>
@@ -140,6 +142,7 @@
       <bpmn:outgoing>Flow_07nh6gq</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:manualTask id="Task_PrzygotowanieTestow" name="Przygotowanie testów i zanonimizowanych danych testowych">
+      <bpmn:documentation>Testy pomagają zapewnić niezawodność rozwiązań - Site Reliability Engineering: How Google Runs Production Systems strona 184</bpmn:documentation>
       <bpmn:incoming>Flow_Impl_Testy</bpmn:incoming>
       <bpmn:outgoing>Flow_126su1x</bpmn:outgoing>
     </bpmn:manualTask>
@@ -171,6 +174,7 @@
       <bpmn:outgoing>Flow_1g0faxo</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:manualTask id="Activity_1en41fm" name="Testy w środowisku produkcyjnym">
+      <bpmn:documentation>Testy produkcyjne są podstawą zarządzania niezawodnymi systemami produkcyjnymi - Site Reliability Engineering: How Google Runs Production Systems strona 187 - Production Tests</bpmn:documentation>
       <bpmn:incoming>Flow_05omf6l</bpmn:incoming>
       <bpmn:outgoing>Flow_1ltd9dc</bpmn:outgoing>
     </bpmn:manualTask>
