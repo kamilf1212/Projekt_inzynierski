@@ -41,7 +41,6 @@
         "columns": 12
       },
       "key": "decisionJustification",
-      "description": "Wyjaśnij, dlaczego wymaganie przyjęto, odrzucono lub skierowano do uzupełnienia. Odnieś się do zgodności, ryzyka, kosztu, wykonalności i priorytetu.",
       "validate": {
         "required": true
       }
