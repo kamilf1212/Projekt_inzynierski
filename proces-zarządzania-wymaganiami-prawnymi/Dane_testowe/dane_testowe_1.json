@@ -59,5 +59,12 @@
   "verificationSummary": "Weryfikacja powdrożeniowa zakończyła się pozytywnie. Potwierdzono wdrożenie rozwiązania zgodnie z zatwierdzonym zakresem. Kryteria zostały spełnione, testy powdrożeniowe zakończyły się pozytywnie i nie stwierdzono odstępstw od zatwierdzonego rozwiązania. System umożliwia monitorowanie incydentów ICT, prowadzenie centralnego rejestru, klasyfikację incydentów oraz dokumentowanie działań naprawczych.",
   "verifierName": "Jan Lewandowski",
   "verifierRole": "Lider zespołu testerów",
-  "verificationDate": "2026-12-18"
+  "verificationDate": "2026-12-18",
+  "exceptionType": "Dane produkcyjne i test w środowisku produkcyjnym",
+  "exceptionJustification": "Konieczność przeprowadzenia wdrożenia i weryfikacji systemu obsługi incydentów ICT przed rozpoczęciem stosowania nowych wymagań regulacyjnych 1 stycznia 2027 r. wymaga czasowego zastosowania uproszczonej ścieżki wdrożeniowej. Odstępstwo nie zwalnia z obowiązku spełnienia wymagań bezpieczeństwa ICT ani przeprowadzenia wymaganych testów.",
+  "exceptionScope": "Wyłącznie proces wdrożenia i weryfikacji nowych funkcjonalności systemu obsługi incydentów ICT. Odstępstwo nie obejmuje wymagań dotyczących monitorowania incydentów, ich klasyfikacji, rejestrowania ani dokumentowania działań naprawczych.",
+  "plannedStartDate": "2026-12-15",
+  "plannedEndDate": "2026-12-31",
+  "safeguards": "Wdrożenie pod nadzorem zespołu IT i bezpieczeństwa ICT. Ograniczenie dostępu do upoważnionych osób, monitorowanie działania systemu, wykonywanie kopii zapasowych, rejestrowanie wszystkich zmian, przeprowadzenie testów funkcjonalnych i bezpieczeństwa oraz przygotowanie planu wycofania zmian w przypadku niepowodzenia. Odstępstwo podlega zatwierdzeniu przez właściwe osoby i monitorowaniu do momentu jego zakończenia.",
+  "requesterName": "Piotr Nowak"
 }

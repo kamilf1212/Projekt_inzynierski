@@ -3,7 +3,10 @@
     {
       "text": "# Ocena potrzeby wykorzystania danych produkcyjnych",
       "type": "text",
-      "id": "Field_title_exceptionRequired"
+      "id": "Field_title_exceptionRequired",
+      "layout": {
+        "row": "Row_01xigdf"
+      }
     },
     {
       "label": "Czy potrzebne są dane produkcyjne lub test na produkcji?",
@@ -22,6 +25,9 @@
       "key": "exceptionRequired",
       "validate": {
         "required": true
+      },
+      "layout": {
+        "row": "Row_0p886qn"
       }
     }
   ],
