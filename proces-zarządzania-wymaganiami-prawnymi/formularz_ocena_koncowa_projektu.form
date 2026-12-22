@@ -1,0 +1,104 @@
+{
+  "components": [
+    {
+      "text": "# Ocena końcowa projektu\n",
+      "type": "text",
+      "id": "Field_title_ocena",
+      "layout": {
+        "row": "Row_01ltj7e"
+      }
+    },
+    {
+      "label": "Ocena została wystawiona po konsultacjach z całym zespołem",
+      "type": "checkbox",
+      "id": "Field_teamConsulted",
+      "key": "teamConsulted",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "Row_1c8su5z"
+      }
+    },
+    {
+      "label": "Rekomendacja",
+      "values": [
+        {
+          "label": "System należy przekazać do zespołu projektowego w celu uzupełnienia lub korekt wykrytych błędów",
+          "value": "return_for_corrections"
+        },
+        {
+          "label": "System jest gotowy do wdrożenia produkcyjnego",
+          "value": "ready_for_deployment"
+        }
+      ],
+      "type": "radio",
+      "id": "Field_finalRecommendation",
+      "key": "finalRecommendation",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "Row_1fknlqo"
+      }
+    },
+    {
+      "label": "Opis słowny oceny",
+      "type": "textarea",
+      "id": "Field_verbalDescription",
+      "key": "verbalDescription",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "Row_0mk76af"
+      }
+    },
+    {
+      "label": "Udokumentowane spostrzeżenia",
+      "type": "textarea",
+      "id": "Field_documentedObservations",
+      "key": "documentedObservations",
+      "description": "Faktyczne mankamenty, słabości i inne parametry ograniczające poziom jakości produktu / systemu.",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "Row_0e3x9u5"
+      }
+    },
+    {
+      "label": "Możliwości eliminacji lub ograniczania ryzyka",
+      "type": "textarea",
+      "id": "Field_riskAssessment",
+      "key": "riskAssessment",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "Row_1pt6xpd"
+      }
+    },
+    {
+      "label": "Kierownik zespołu (wystawiający ocenę)",
+      "type": "textfield",
+      "id": "Field_teamLeader",
+      "key": "teamLeader",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "Row_0dch6xe"
+      }
+    }
+  ],
+  "type": "default",
+  "id": "Form_ocena_koncowa",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.52.0"
+  },
+  "schemaVersion": 19
+}

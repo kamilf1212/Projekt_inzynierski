@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_0vowzls" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.51.1" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_0vowzls" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.52.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
   <bpmn:collaboration id="Collaboration_04payxm">
     <bpmn:participant id="Participant_1mi3cn8" name="Bank" processRef="Process_00t8s0l" />
   </bpmn:collaboration>
@@ -7,6 +7,9 @@
   <bpmn:process id="Process_00t8s0l" isExecutable="true">
     <bpmn:laneSet id="LaneSet_02sapy0">
       <bpmn:lane id="Lane_1yd5vnz" name="Zespół prawny">
+        <bpmn:documentation>Wykładnię prowadzą eksperci prawni, a pojęcia prawne różnią się od potocznych
+ - On Developing an Artifact-based Approach to
+Regulatory Requirements Engineering rozdział II</bpmn:documentation>
         <bpmn:flowNodeRef>StartEvent_1</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Activity_1d6m3cb</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>GW_Dostawca</bpmn:flowNodeRef>
@@ -15,38 +18,91 @@
         <bpmn:flowNodeRef>Activity_1io7plh</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="Lane_0seofoc" name="Analityk biznesowy">
+        <bpmn:documentation>"Najpopularniejszym (najbardziej efektywnym) wariantem jest zespół, w skład którego
+wchodzi kierownik zespołu, analityk biznesowy, deweloperzy z jednym liderem, a także testerzy"
+ - Ewaluacja i organizacja projektów informatycznych w kontekście wybranych modeli i metod rozdział 5.3.3. Zespół wytwórczo-implementacyjny strona 167
+
+"The process manager
+overviews the process of handling products and services
+in a specific line of business. This person collaborates
+with the business analyst, a person on IT site who knows
+the business very well, and who prepares input for prestudies and need’s analysis."
+ - IT Governance Structures, Processes and Relational Mechanisms:
+Achieving IT/Business Alignment in a Major Belgian Financial Group rozdział 4.3.3. Relational mechanisms</bpmn:documentation>
         <bpmn:flowNodeRef>Activity_1lpfss4</bpmn:flowNodeRef>
       </bpmn:lane>
-      <bpmn:lane id="Lane_1titb4l" name="Zespół IT">
-        <bpmn:flowNodeRef>Activity_1op4tle</bpmn:flowNodeRef>
+      <bpmn:lane id="Lane_1titb4l" name="Lider Deweloperów / Deweloperzy">
+        <bpmn:documentation>"Najpopularniejszym (najbardziej efektywnym) wariantem jest zespół, w skład którego
+wchodzi kierownik zespołu, analityk biznesowy, deweloperzy z jednym liderem, a także testerzy"
+ - Ewaluacja i organizacja projektów informatycznych w kontekście wybranych modeli i metod rozdział 5.3.3. Zespół wytwórczo-implementacyjny strona 167</bpmn:documentation>
         <bpmn:flowNodeRef>Activity_1qgtgo2</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Activity_1j4g3re</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_1op4tle</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Activity_0aaajmb</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_1j4g3re</bpmn:flowNodeRef>
       </bpmn:lane>
-      <bpmn:lane id="Lane_1qowz5q" name="Zespół testerów">
-        <bpmn:flowNodeRef>Event_1tt5bac</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Task_Weryfikacja</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Gateway_0qptqsj</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Activity_04f5wor</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Task_PrzygotowanieTestow</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Activity_15fout5</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Task_Wniosek</bpmn:flowNodeRef>
+      <bpmn:lane id="Lane_1qowz5q" name="Testerzy">
+        <bpmn:documentation>"Najpopularniejszym (najbardziej efektywnym) wariantem jest zespół, w skład którego
+wchodzi kierownik zespołu, analityk biznesowy, deweloperzy z jednym liderem, a także testerzy"
+ - Ewaluacja i organizacja projektów informatycznych w kontekście wybranych modeli i metod rozdział 5.3.3. Zespół wytwórczo-implementacyjny strona 167
+
+"Jednym z zadań deweloperów jest przetestowanie wytworzonego przez siebie oprogramowania,
+ale zdarzają się sytuacje, że oprogramowanie musi zostać przetestowane pod kątem
+biznesowym, a wtedy należy to zlecić przyporządkowanym testerom."
+ - Ewaluacja i organizacja projektów informatycznych w kontekście wybranych modeli i metod rozdział 5.3.3. Zespół wytwórczo-implementacyjny  strona 165</bpmn:documentation>
         <bpmn:flowNodeRef>GW_DaneProd</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Wniosek</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_PrzygotowanieTestow</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_04f5wor</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_15fout5</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Activity_1en41fm</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_0qptqsj</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Weryfikacja</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_1tt5bac</bpmn:flowNodeRef>
       </bpmn:lane>
-      <bpmn:lane id="Lane_0fcr6rp" name="Właściciel biznesowy (zatwierdzający)">
-        <bpmn:flowNodeRef>Gateway_1m37yf6</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Activity_18lhx3y</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>GW_Decyzja</bpmn:flowNodeRef>
+      <bpmn:lane id="Lane_0fcr6rp" name="Kierownik zespołu projektowego">
+        <bpmn:documentation>"Na każdym poziomie znajduje się osoba, która ma prawo zatwierdzać zmiany
+w projekcie, stosownie do swoich kompetencji i zakresu prac, za które odpowiada."
+ - Kazimierz Frączkowski Zarządzanie projektem informatycznym rozdział 3.3. Źródła i rodzaje zmian strona 59
+
+"Podejmowanie decyzji w obrębie zespołu projektowego może zależeć od sposobu osiągania konsensusu, który najczęściej ustala kierownik zespołu projektowego."
+ - Ewaluacja i organizacja projektów informatycznych w kontekście wybranych modeli i metod rozdział 5.2. Zespoły projektowe i ich struktury strona 149</bpmn:documentation>
         <bpmn:flowNodeRef>Gateway_1fv1nhq</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Task_ZatwierdzenieWyjatku</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Activity_170naqu</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_Decyzja</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_0tdfkvd</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_18lhx3y</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_1exskdl" name="Osoba zarządzająca bankiem">
+        <bpmn:documentation>"Ocena końcowa wystawiona przez kierownika zespołu (po konsultacjach z całym zespołem) wraz z opisem słownym oraz udokumentowanymi spostrzeżeniami jest przekazywana
+osobie zarządzającej firmą/organizacją, do której należy decyzja o tym, jakie działania zostaną podjęte w dalszej kolejności."
+ - Ewaluacja i organizacja projektów informatycznych w kontekście wybranych modeli i metod rozdział 5.3.4. Zespół kontroli jakości strona 170</bpmn:documentation>
+        <bpmn:flowNodeRef>Activity_1qyeq5s</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_1f3lri0" name="Funkcja zatwierdzająca dostęp do danych produkcyjnych (DORA 2024/1774)">
+        <bpmn:documentation>Dane dotyczące produkcji
+przechowuje po zatwierdzeniu przez odpowiednią funkcję i zgłoszeniu takich przypadków funkcji zarządzania ryzykiem związanym z ICT
+- DORA 2024/1774 art. 16 ust. 6
+
+Testy produkcyjne zostają zatwierdzone przez odpowiednią funkcję
+ -DORA 2024/1774 art. 8 ust. 2 akapit trzeci</bpmn:documentation>
+        <bpmn:flowNodeRef>Task_ZatwierdzenieWyjatku</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_1m37yf6</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_0fmlh48</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_06ruy9d</bpmn:flowNodeRef>
       </bpmn:lane>
     </bpmn:laneSet>
     <bpmn:startEvent id="StartEvent_1" name="Wykryto nowy lub zmieniony przepis">
       <bpmn:outgoing>Flow_1i9j8un</bpmn:outgoing>
     </bpmn:startEvent>
     <bpmn:userTask id="Activity_1d6m3cb" name="Identyfikacja obowiązków wynikających z przepisu">
+      <bpmn:documentation>"There is a need for accurate documentation that reflects the regulatory requirements, changes made, and justifications for certain design decisions, which can be subject to audits. Maintaining accurate and up-to-date documentation that can be traced back to specific regulatory requirements is an ongoing challenge that needs attention."
+ - Practices, Challenges, and Opportunities When Inferring Requirements From Regulations in the FinTech Sector - An Industrial Study rodział IV
+
+"Legal experts analyze legal texts
+using their legal domain-specific concepts and by splitting
+text into elements using their legal knowledge and experience"
+ - On Developing an Artifact-based Approach to
+Regulatory Requirements Engineering rozdział V</bpmn:documentation>
       <bpmn:extensionElements>
         <zeebe:userTask />
         <zeebe:formDefinition formId="form_identyfikacja_obowiazkow" />
@@ -61,6 +117,13 @@
       <bpmn:outgoing>Flow_Dostawca_Tak</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:userTask id="Task_Rejestracja" name="Rejestracja zmiany, ustalenie dat wejścia w życie, stosowania i okresów przejściowych">
+      <bpmn:documentation>"There is a need for accurate documentation that reflects the regulatory requirements, changes made, and justifications for certain design decisions, which can be subject to audits. Maintaining accurate and up-to-date documentation that can be traced back to specific regulatory requirements is an ongoing challenge that needs attention."
+ - Practices, Challenges, and Opportunities When Inferring Requirements From Regulations in the FinTech Sector - An Industrial Study rodział IV
+
+Wymagania regulacyjne specyfikuje ekspert prawny 
+ - On Developing an Artifact-based Approach to
+Regulatory Requirements Engineering rozdział VIII punkt B akapit Instantiation of legal concepts for Regulatory demands
+specification.</bpmn:documentation>
       <bpmn:extensionElements>
         <zeebe:userTask />
         <zeebe:formDefinition formId="form_rejestracja_zmiany_regulacyjnej" />
@@ -69,116 +132,25 @@
       <bpmn:incoming>Flow_1i9j8un</bpmn:incoming>
       <bpmn:outgoing>Flow_0hsjnlo</bpmn:outgoing>
     </bpmn:userTask>
-    <bpmn:exclusiveGateway id="Gateway_1m37yf6" name="Czy decyzja pozwala na test w środowisku produkcyjnym?">
-      <bpmn:incoming>Flow_00tp22s</bpmn:incoming>
-      <bpmn:outgoing>Flow_1voll6l</bpmn:outgoing>
-      <bpmn:outgoing>Flow_05omf6l</bpmn:outgoing>
-    </bpmn:exclusiveGateway>
-    <bpmn:userTask id="Activity_18lhx3y" name="Decyzja nad zatwierdzeniem rozwiązania">
-      <bpmn:extensionElements>
-        <zeebe:userTask />
-        <zeebe:formDefinition formId="Form_1emljos" />
-        <zeebe:assignmentDefinition assignee="demo" />
-      </bpmn:extensionElements>
-      <bpmn:incoming>Flow_1voll6l</bpmn:incoming>
-      <bpmn:incoming>Flow_1ltd9dc</bpmn:incoming>
-      <bpmn:incoming>Flow_1g0faxo</bpmn:incoming>
-      <bpmn:outgoing>Flow_Dec_GW</bpmn:outgoing>
-    </bpmn:userTask>
-    <bpmn:exclusiveGateway id="GW_Decyzja" name="Czy rozwiązanie zostało zatwierdzone?">
-      <bpmn:incoming>Flow_Dec_GW</bpmn:incoming>
-      <bpmn:outgoing>Flow_Decyzja_Akceptacja</bpmn:outgoing>
-      <bpmn:outgoing>Flow_Decyzja_PoprWym</bpmn:outgoing>
-    </bpmn:exclusiveGateway>
-    <bpmn:endEvent id="Event_1tt5bac" name="Wymaganie zrealizowane">
-      <bpmn:incoming>Flow_134axdn</bpmn:incoming>
-    </bpmn:endEvent>
-    <bpmn:userTask id="Task_Weryfikacja" name="Weryfikacja wdrożenia w środowisku produkcyjnym">
-      <bpmn:extensionElements>
-        <zeebe:userTask />
-        <zeebe:formDefinition formId="Form_1j7rl9y" />
-        <zeebe:assignmentDefinition assignee="demo" />
-      </bpmn:extensionElements>
-      <bpmn:incoming>Flow_Wdrozenie_Weryf</bpmn:incoming>
-      <bpmn:outgoing>Flow_1rsmves</bpmn:outgoing>
-    </bpmn:userTask>
-    <bpmn:exclusiveGateway id="Gateway_0qptqsj" name="Czy weryfikacja zakończyła się pozytywnie?">
-      <bpmn:incoming>Flow_1rsmves</bpmn:incoming>
-      <bpmn:outgoing>Flow_134axdn</bpmn:outgoing>
-      <bpmn:outgoing>Flow_00yi8v3</bpmn:outgoing>
-    </bpmn:exclusiveGateway>
     <bpmn:exclusiveGateway id="Gateway_1fv1nhq" name="Czy wymagania projektowe i metody weryfikacji rezultatów zostały zatwierdzone?">
       <bpmn:incoming>Flow_0ewi4wr</bpmn:incoming>
       <bpmn:outgoing>Flow_1huu1sg</bpmn:outgoing>
       <bpmn:outgoing>Flow_1t7xver</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:manualTask id="Activity_1op4tle" name="Implementacja w środowisku testowym">
-      <bpmn:documentation>Testy pomagają zapewnić niezawodność rozwiązań - Site Reliability Engineering: How Google Runs Production Systems strona 184</bpmn:documentation>
-      <bpmn:incoming>Flow_13j76c7</bpmn:incoming>
-      <bpmn:incoming>Flow_05sn760</bpmn:incoming>
-      <bpmn:outgoing>Flow_Impl_Testy</bpmn:outgoing>
-    </bpmn:manualTask>
     <bpmn:manualTask id="Activity_1qgtgo2" name="Projekt rozwiązania i awaryjny plan wycofania zmian">
-      <bpmn:documentation>Nieprzygotowanie planu wycofania zmian może powodować przedłużenie się ewentualnych awarii - Site Reliability Engineering: How Google Runs Production Systems Rozdział 13 strona 153</bpmn:documentation>
+      <bpmn:documentation>Nieprzygotowanie planu wycofania zmian może powodować przedłużenie się ewentualnych awarii 
+- Site Reliability Engineering: How Google Runs Production Systems Rozdział 13 strona 153</bpmn:documentation>
       <bpmn:incoming>Flow_1huu1sg</bpmn:incoming>
       <bpmn:incoming>Flow_Decyzja_PoprWym</bpmn:incoming>
       <bpmn:outgoing>Flow_13j76c7</bpmn:outgoing>
     </bpmn:manualTask>
-    <bpmn:manualTask id="Activity_1j4g3re" name="Wdrożenie produkcyjne">
-      <bpmn:incoming>Flow_Decyzja_Akceptacja</bpmn:incoming>
-      <bpmn:outgoing>Flow_Wdrozenie_Weryf</bpmn:outgoing>
-    </bpmn:manualTask>
-    <bpmn:manualTask id="Activity_0aaajmb" name="Awaryjne wycofanie zmian">
-      <bpmn:incoming>Flow_00yi8v3</bpmn:incoming>
-      <bpmn:outgoing>Flow_05sn760</bpmn:outgoing>
-    </bpmn:manualTask>
-    <bpmn:userTask id="Activity_04f5wor" name="Ocena potrzeby danych produkcyjnych">
-      <bpmn:extensionElements>
-        <zeebe:userTask />
-        <zeebe:formDefinition formId="Form_ocena_potrzeby_danych_produkcyjnych" />
-        <zeebe:assignmentDefinition assignee="demo" />
-      </bpmn:extensionElements>
-      <bpmn:incoming>Flow_1ov0968</bpmn:incoming>
-      <bpmn:outgoing>Flow_07nh6gq</bpmn:outgoing>
-    </bpmn:userTask>
-    <bpmn:manualTask id="Task_PrzygotowanieTestow" name="Przygotowanie testów i zanonimizowanych danych testowych">
-      <bpmn:documentation>Testy pomagają zapewnić niezawodność rozwiązań - Site Reliability Engineering: How Google Runs Production Systems strona 184</bpmn:documentation>
-      <bpmn:incoming>Flow_Impl_Testy</bpmn:incoming>
-      <bpmn:outgoing>Flow_126su1x</bpmn:outgoing>
-    </bpmn:manualTask>
-    <bpmn:manualTask id="Activity_15fout5" name="Testy w środowisku nieprodukcyjnym">
-      <bpmn:incoming>Flow_126su1x</bpmn:incoming>
-      <bpmn:outgoing>Flow_1ov0968</bpmn:outgoing>
-    </bpmn:manualTask>
-    <bpmn:userTask id="Task_Wniosek" name="Wniosek o wyjątek: dane produkcyjne lub test na produkcji">
-      <bpmn:extensionElements>
-        <zeebe:userTask />
-        <zeebe:formDefinition formId="Form_1fjblyo" />
-        <zeebe:assignmentDefinition assignee="demo" />
-      </bpmn:extensionElements>
-      <bpmn:incoming>Flow_DaneProd_Tak</bpmn:incoming>
-      <bpmn:outgoing>Flow_Wniosek_Zatw</bpmn:outgoing>
-    </bpmn:userTask>
-    <bpmn:userTask id="Task_ZatwierdzenieWyjatku" name="Decyzja o wyjątku">
-      <bpmn:extensionElements>
-        <zeebe:userTask />
-        <zeebe:formDefinition formId="Form_1e1tpjq" />
-        <zeebe:assignmentDefinition assignee="demo" />
-      </bpmn:extensionElements>
-      <bpmn:incoming>Flow_Wniosek_Zatw</bpmn:incoming>
-      <bpmn:outgoing>Flow_00tp22s</bpmn:outgoing>
-    </bpmn:userTask>
-    <bpmn:exclusiveGateway id="GW_DaneProd" name="Czy potrzebne są dane produkcyjne lub test na produkcji?">
-      <bpmn:incoming>Flow_07nh6gq</bpmn:incoming>
-      <bpmn:outgoing>Flow_DaneProd_Tak</bpmn:outgoing>
-      <bpmn:outgoing>Flow_1g0faxo</bpmn:outgoing>
-    </bpmn:exclusiveGateway>
-    <bpmn:manualTask id="Activity_1en41fm" name="Testy w środowisku produkcyjnym">
-      <bpmn:documentation>Testy produkcyjne są podstawą zarządzania niezawodnymi systemami produkcyjnymi - Site Reliability Engineering: How Google Runs Production Systems strona 187 - Production Tests</bpmn:documentation>
-      <bpmn:incoming>Flow_05omf6l</bpmn:incoming>
-      <bpmn:outgoing>Flow_1ltd9dc</bpmn:outgoing>
-    </bpmn:manualTask>
     <bpmn:userTask id="Activity_170naqu" name="Decyzja nad wymaganiami projektowymi">
+      <bpmn:documentation>"Na każdym poziomie znajduje się osoba, która ma prawo zatwierdzać zmiany
+w projekcie, stosownie do swoich kompetencji i zakresu prac, za które odpowiada."
+ - Kazimierz Frączkowski Zarządzanie projektem informatycznym rozdział 3.3. Źródła i rodzaje zmian strona 59
+
+"Podejmowanie decyzji w obrębie zespołu projektowego może zależeć od sposobu osiągania konsensusu, który najczęściej ustala kierownik zespołu projektowego"
+ - Ewaluacja i organizacja projektów informatycznych Zaskórski rozdział 5.2. Zespoły projektowe i ich struktury strona 149</bpmn:documentation>
       <bpmn:extensionElements>
         <zeebe:userTask />
         <zeebe:formDefinition formId="form_decyzja_nad_wymaganiami_projektowymi" />
@@ -188,13 +160,175 @@
       <bpmn:outgoing>Flow_0ewi4wr</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:manualTask id="Task_Dostawca" name="Ocena wymogów dla usług zewnętrznych i klauzule umowne">
+      <bpmn:documentation>Bank może zlecić usługę ICT na zewnątrz, ale nie może przenieść na dostawcę odpowiedzialności za zgodność z przepisami. Dlatego wymogi wobec usługi i dostawcy trzeba ocenić, a warunki zapisać w umowie, zanim powstaną wymagania projektowe
+ - DORA 2022/2554 art. 28 ust. 1 i 4 oraz art. 30</bpmn:documentation>
       <bpmn:incoming>Flow_Dostawca_Tak</bpmn:incoming>
       <bpmn:outgoing>Flow_11aopn7</bpmn:outgoing>
     </bpmn:manualTask>
     <bpmn:manualTask id="Activity_1io7plh" name="Opinia prawna o wymaganiach projektowych">
+      <bpmn:documentation>Działania ekspertów z zakresu prawa i inżynierii wymagają koordynacji poprzez działanie na podstawie swoich wzajemnych dokonań 
+ - On Developing an Artifact-based Approach to
+Regulatory Requirements Engineering  sekcja II - Terminology ostatni fragment</bpmn:documentation>
       <bpmn:incoming>Flow_1pz7o4v</bpmn:incoming>
       <bpmn:outgoing>Flow_02yedrw</bpmn:outgoing>
     </bpmn:manualTask>
+    <bpmn:manualTask id="Activity_1lpfss4" name="Utworzenie wymagań projektowych i opisanie metod weryfikacji rezultatów">
+      <bpmn:documentation>"Przed rozpoczęciem prac nad projektem należy dokładnie określić ograniczenia czasowo-kosztowe oraz wymagania jakościowe dla procesu projektowania i produktów."
+- Ewaluacja i organizacja projektów informatycznych w kontekście wybranych modeli i metod rozdział: 5.3.1. Wymagania i założenia systemowe strona 154</bpmn:documentation>
+      <bpmn:incoming>Flow_0pt8892</bpmn:incoming>
+      <bpmn:incoming>Flow_1t7xver</bpmn:incoming>
+      <bpmn:incoming>Flow_11aopn7</bpmn:incoming>
+      <bpmn:outgoing>Flow_1pz7o4v</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:exclusiveGateway id="GW_DaneProd" name="Czy potrzebne są dane produkcyjne lub test na produkcji?">
+      <bpmn:incoming>Flow_07nh6gq</bpmn:incoming>
+      <bpmn:outgoing>Flow_DaneProd_Tak</bpmn:outgoing>
+      <bpmn:outgoing>Flow_1g0faxo</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_Wniosek" name="Wniosek o wyjątek: dane produkcyjne lub test na produkcji">
+      <bpmn:documentation>Dane dotyczące produkcji
+przechowuje się wyłącznie na potrzeby konkretnych testów, przez ograniczony czas oraz po zatwierdzeniu przez odpowiednią funkcję i zgłoszeniu takich przypadków funkcji zarządzania ryzykiem związanym z ICT
+- DORA 2024/1774 art. 16 ust. 6
+
+Testy produkcyjne są jasno określone, uzasadnione, trwają przez ograniczony czas i zostają zatwierdzone przez odpowiednią funkcję
+ -DORA 2024/1774 art. 8 ust. 2 akapit trzeci</bpmn:documentation>
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+        <zeebe:formDefinition formId="Form_1fjblyo" />
+        <zeebe:assignmentDefinition assignee="demo" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_DaneProd_Tak</bpmn:incoming>
+      <bpmn:outgoing>Flow_Wniosek_Zatw</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:manualTask id="Task_PrzygotowanieTestow" name="Przygotowanie testów i zanonimizowanych danych testowych">
+      <bpmn:documentation>Testy pomagają zapewnić niezawodność rozwiązań
+ - Site Reliability Engineering: How Google Runs Production Systems strona 184
+
+Dane dotyczące produkcji w środowiskach nieprodukcyjnych muszą być zanonimizowane, pseudonimizowane lub randomizowane
+ - DORA 2024/1774 art. 16 ust. 5</bpmn:documentation>
+      <bpmn:incoming>Flow_Impl_Testy</bpmn:incoming>
+      <bpmn:outgoing>Flow_126su1x</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:userTask id="Activity_04f5wor" name="Ocena potrzeby danych produkcyjnych i/lub testu w środowisku produkcyjnym">
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+        <zeebe:formDefinition formId="Form_ocena_potrzeby_danych_produkcyjnych" />
+        <zeebe:assignmentDefinition assignee="demo" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1ov0968</bpmn:incoming>
+      <bpmn:outgoing>Flow_07nh6gq</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:manualTask id="Activity_1op4tle" name="Implementacja w środowisku testowym">
+      <bpmn:documentation>Kluczem do dostarczania dobrze przetestowanego oprogramowania jest przygotowanie infrastruktury do testów
+ - Site Reliability Engineering: How Google Runs Production Systems strona 191</bpmn:documentation>
+      <bpmn:incoming>Flow_13j76c7</bpmn:incoming>
+      <bpmn:incoming>Flow_05sn760</bpmn:incoming>
+      <bpmn:outgoing>Flow_Impl_Testy</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:manualTask id="Activity_15fout5" name="Testy w środowisku nieprodukcyjnym">
+      <bpmn:documentation>Kluczem do dostarczania dobrze przetestowanego oprogramowania jest przygotowanie infrastruktury do testów- Site Reliability Engineering: How Google Runs Production Systems strona 191
+
+"Rigorous testing, including regression testing to ensure that new changes do not disrupt existing functionalities, is critical to maintaining compliance with
+regulations. "
+ - Practices, Challenges, and Opportunities When Inferring Requirements From Regulations in the FinTech Sector - An Industrial Study s. 5, sekcja IV.A, „Testing for Compliance”</bpmn:documentation>
+      <bpmn:incoming>Flow_126su1x</bpmn:incoming>
+      <bpmn:outgoing>Flow_1ov0968</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:manualTask id="Activity_1en41fm" name="Testy w środowisku produkcyjnym">
+      <bpmn:documentation>Testy produkcyjne są podstawą zarządzania niezawodnymi systemami produkcyjnymi - Site Reliability Engineering: How Google Runs Production Systems strona 187 - Production Tests</bpmn:documentation>
+      <bpmn:incoming>Flow_05omf6l</bpmn:incoming>
+      <bpmn:outgoing>Flow_1ltd9dc</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:manualTask id="Activity_0aaajmb" name="Awaryjne wycofanie zmian">
+      <bpmn:documentation>Jeśli narzędzia wdrażające oprogramowanie wykryją nieprawidłowości w okresie walidacji automatycznie wycofują zmianę
+ - Site Reliability Engineering rozdział Selected Techniques for Reliable Launches strona 381</bpmn:documentation>
+      <bpmn:incoming>Flow_00yi8v3</bpmn:incoming>
+      <bpmn:outgoing>Flow_05sn760</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:manualTask id="Activity_1j4g3re" name="Wdrożenie produkcyjne">
+      <bpmn:documentation>"Rozpatrując proces projektowania w sposób systemowy, należy traktować wdrożenie
+jako kluczowy komponent w cyklu życia projektu"
+ - Ewaluacja i organizacja projektów informatycznych w kontekście wybranych modeli i metod rozdział: 5.3.1. Wymagania i założenia systemowe strona 160</bpmn:documentation>
+      <bpmn:incoming>Flow_Decyzja_Akceptacja</bpmn:incoming>
+      <bpmn:outgoing>Flow_Wdrozenie_Weryf</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:exclusiveGateway id="Gateway_0qptqsj" name="Czy weryfikacja zakończyła się pozytywnie?">
+      <bpmn:incoming>Flow_1rsmves</bpmn:incoming>
+      <bpmn:outgoing>Flow_134axdn</bpmn:outgoing>
+      <bpmn:outgoing>Flow_00yi8v3</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_Weryfikacja" name="Weryfikacja wdrożenia w środowisku produkcyjnym">
+      <bpmn:documentation>Narzędzia wdrażające oprogramowanie obserwują uruchomiony serwer przez pewien czas, sprawdzając, czy nie ulega awarii i nie zachowuje się nieprawidłowo
+ - Site Reliability Engineering rozdział Selected Techniques for Reliable Launches strona 381</bpmn:documentation>
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+        <zeebe:formDefinition formId="Form_1j7rl9y" />
+        <zeebe:assignmentDefinition assignee="demo" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_Wdrozenie_Weryf</bpmn:incoming>
+      <bpmn:outgoing>Flow_1rsmves</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="Event_1tt5bac" name="Wymaganie zrealizowane">
+      <bpmn:incoming>Flow_134axdn</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:exclusiveGateway id="GW_Decyzja" name="Czy rozwiązanie zostało zatwierdzone?">
+      <bpmn:incoming>Flow_05rubl7</bpmn:incoming>
+      <bpmn:outgoing>Flow_Decyzja_Akceptacja</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Decyzja_PoprWym</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:manualTask id="Activity_0tdfkvd" name="Konsultacje zespołu projektowego">
+      <bpmn:documentation>"Ocena końcowa wystawiona przez kierownika zespołu (po konsultacjach z całym zespołem) wraz z opisem słownym oraz udokumentowanymi spostrzeżeniami jest przekazywana
+osobie zarządzającej firmą/organizacją, do której należy decyzja o tym, jakie działania zostaną podjęte w dalszej kolejności."
+ - Ewaluacja i organizacja projektów informatycznych Zaskórski rozdział 5.3.4. Zespół kontroli jakości strona 170
+
+Zespół składa się z ról: kierownik zespołu, analityk biznesowy, deweloperzy, lider deweloperów, testerzy na podstawie źródła
+ - Ewaluacja i organizacja projektów informatycznych Zaskórski rozdział 5.3.3. Zespół wytwórczo-implementacyjny strona 167</bpmn:documentation>
+      <bpmn:incoming>Flow_1voll6l</bpmn:incoming>
+      <bpmn:incoming>Flow_1ltd9dc</bpmn:incoming>
+      <bpmn:incoming>Flow_1g0faxo</bpmn:incoming>
+      <bpmn:outgoing>Flow_0ugdq9y</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:userTask id="Activity_1qyeq5s" name="Decyzja nad zatwierdzeniem rozwiązania">
+      <bpmn:documentation>"Na każdym poziomie znajduje się osoba, która ma prawo zatwierdzać zmiany
+w projekcie, stosownie do swoich kompetencji i zakresu prac, za które odpowiada."
+ - Kazimierz Frączkowski Zarządzanie projektem informatycznym rozdział 3.3. Źródła i rodzaje zmian strona 59
+
+"Ocena końcowa wystawiona przez kierownika zespołu (po konsultacjach z całym zespołem) wraz z opisem słownym oraz udokumentowanymi spostrzeżeniami jest przekazywana
+osobie zarządzającej firmą/organizacją, do której należy decyzja o tym, jakie działania zostaną podjęte w dalszej kolejności."
+ - Ewaluacja i organizacja projektów informatycznych Zaskórski rozdział 5.3.4. Zespół kontroli jakości strona 170</bpmn:documentation>
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+        <zeebe:formDefinition formId="Form_1emljos" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0xeudep</bpmn:incoming>
+      <bpmn:outgoing>Flow_05rubl7</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_ZatwierdzenieWyjatku" name="Decyzja o wyjątku">
+      <bpmn:documentation>Dane dotyczące produkcji
+przechowuje się wyłącznie na potrzeby konkretnych testów, przez ograniczony czas oraz po zatwierdzeniu przez odpowiednią funkcję i zgłoszeniu takich przypadków funkcji zarządzania ryzykiem związanym z ICT
+- DORA 2024/1774 art. 16 ust. 6
+
+Testy produkcyjne są jasno określone, uzasadnione, trwają przez ograniczony czas i zostają zatwierdzone przez odpowiednią funkcję
+ -DORA 2024/1774 art. 8 ust. 2 akapit trzeci</bpmn:documentation>
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+        <zeebe:formDefinition formId="Form_1e1tpjq" />
+        <zeebe:assignmentDefinition assignee="demo" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_Wniosek_Zatw</bpmn:incoming>
+      <bpmn:outgoing>Flow_1u2k4oa</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_1m37yf6" name="Czy decyzja pozwala na test w środowisku produkcyjnym?">
+      <bpmn:incoming>Flow_1aqb50q</bpmn:incoming>
+      <bpmn:incoming>Flow_12uttu3</bpmn:incoming>
+      <bpmn:outgoing>Flow_05omf6l</bpmn:outgoing>
+      <bpmn:outgoing>Flow_1voll6l</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Gateway_0fmlh48" name="Czy decyzja pozwala na użycie danych produkcyjnych?">
+      <bpmn:incoming>Flow_1u2k4oa</bpmn:incoming>
+      <bpmn:outgoing>Flow_172ome3</bpmn:outgoing>
+      <bpmn:outgoing>Flow_1aqb50q</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
     <bpmn:sequenceFlow id="Flow_1i9j8un" sourceRef="StartEvent_1" targetRef="Task_Rejestracja" />
     <bpmn:sequenceFlow id="Flow_0hsjnlo" sourceRef="Task_Rejestracja" targetRef="Activity_1d6m3cb" />
     <bpmn:sequenceFlow id="Flow_15ziio5" sourceRef="Activity_1d6m3cb" targetRef="GW_Dostawca" />
@@ -204,373 +338,455 @@
     <bpmn:sequenceFlow id="Flow_Dostawca_Tak" name="Tak" sourceRef="GW_Dostawca" targetRef="Task_Dostawca">
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=thirdPartyImpact = true</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_0ewi4wr" sourceRef="Activity_170naqu" targetRef="Gateway_1fv1nhq" />
     <bpmn:sequenceFlow id="Flow_1t7xver" name="Nie" sourceRef="Gateway_1fv1nhq" targetRef="Activity_1lpfss4">
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=decision="Odrzucono"</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_1huu1sg" name="Tak" sourceRef="Gateway_1fv1nhq" targetRef="Activity_1qgtgo2">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=decision="Zatwierdzono"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Decyzja_PoprWym" name="Nie" sourceRef="GW_Decyzja" targetRef="Activity_1qgtgo2">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=solutionDecision = "rejected"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_13j76c7" sourceRef="Activity_1qgtgo2" targetRef="Activity_1op4tle" />
+    <bpmn:sequenceFlow id="Flow_02yedrw" sourceRef="Activity_1io7plh" targetRef="Activity_170naqu" />
     <bpmn:sequenceFlow id="Flow_11aopn7" sourceRef="Task_Dostawca" targetRef="Activity_1lpfss4" />
     <bpmn:sequenceFlow id="Flow_1pz7o4v" sourceRef="Activity_1lpfss4" targetRef="Activity_1io7plh" />
-    <bpmn:sequenceFlow id="Flow_00tp22s" sourceRef="Task_ZatwierdzenieWyjatku" targetRef="Gateway_1m37yf6" />
-    <bpmn:sequenceFlow id="Flow_1voll6l" name="Nie" sourceRef="Gateway_1m37yf6" targetRef="Activity_18lhx3y">
-      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=productionTestDecision = "rejected"</bpmn:conditionExpression>
+    <bpmn:sequenceFlow id="Flow_07nh6gq" sourceRef="Activity_04f5wor" targetRef="GW_DaneProd" />
+    <bpmn:sequenceFlow id="Flow_DaneProd_Tak" name="Tak" sourceRef="GW_DaneProd" targetRef="Task_Wniosek">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=exceptionRequired = "true"</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_1g0faxo" name="Nie" sourceRef="GW_DaneProd" targetRef="Activity_0tdfkvd">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=exceptionRequired = "false"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Wniosek_Zatw" sourceRef="Task_Wniosek" targetRef="Task_ZatwierdzenieWyjatku" />
+    <bpmn:sequenceFlow id="Flow_Impl_Testy" sourceRef="Activity_1op4tle" targetRef="Task_PrzygotowanieTestow" />
+    <bpmn:sequenceFlow id="Flow_126su1x" sourceRef="Task_PrzygotowanieTestow" targetRef="Activity_15fout5" />
+    <bpmn:sequenceFlow id="Flow_1ov0968" sourceRef="Activity_15fout5" targetRef="Activity_04f5wor" />
+    <bpmn:sequenceFlow id="Flow_05sn760" sourceRef="Activity_0aaajmb" targetRef="Activity_1op4tle" />
     <bpmn:sequenceFlow id="Flow_05omf6l" name="Tak" sourceRef="Gateway_1m37yf6" targetRef="Activity_1en41fm">
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=productionTestDecision = "approved"</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
-    <bpmn:sequenceFlow id="Flow_1g0faxo" name="Nie" sourceRef="GW_DaneProd" targetRef="Activity_18lhx3y">
-      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=exceptionRequired = "false"</bpmn:conditionExpression>
-    </bpmn:sequenceFlow>
-    <bpmn:sequenceFlow id="Flow_1ltd9dc" sourceRef="Activity_1en41fm" targetRef="Activity_18lhx3y" />
-    <bpmn:sequenceFlow id="Flow_Dec_GW" sourceRef="Activity_18lhx3y" targetRef="GW_Decyzja" />
-    <bpmn:sequenceFlow id="Flow_Decyzja_PoprWym" name="Nie" sourceRef="GW_Decyzja" targetRef="Activity_1qgtgo2">
-      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=solutionDecision = "rejected"</bpmn:conditionExpression>
+    <bpmn:sequenceFlow id="Flow_1ltd9dc" sourceRef="Activity_1en41fm" targetRef="Activity_0tdfkvd" />
+    <bpmn:sequenceFlow id="Flow_00yi8v3" name="Nie" sourceRef="Gateway_0qptqsj" targetRef="Activity_0aaajmb">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=verificationPassed="false"</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_Decyzja_Akceptacja" name="Tak" sourceRef="GW_Decyzja" targetRef="Activity_1j4g3re">
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=solutionDecision = "approved"</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Wdrozenie_Weryf" sourceRef="Activity_1j4g3re" targetRef="Task_Weryfikacja" />
+    <bpmn:sequenceFlow id="Flow_1rsmves" sourceRef="Task_Weryfikacja" targetRef="Gateway_0qptqsj" />
     <bpmn:sequenceFlow id="Flow_134axdn" name="Tak" sourceRef="Gateway_0qptqsj" targetRef="Event_1tt5bac">
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=verificationPassed="true"</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
-    <bpmn:sequenceFlow id="Flow_Wdrozenie_Weryf" sourceRef="Activity_1j4g3re" targetRef="Task_Weryfikacja" />
-    <bpmn:sequenceFlow id="Flow_1rsmves" sourceRef="Task_Weryfikacja" targetRef="Gateway_0qptqsj" />
-    <bpmn:sequenceFlow id="Flow_00yi8v3" name="Nie" sourceRef="Gateway_0qptqsj" targetRef="Activity_0aaajmb">
-      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=verificationPassed="false"</bpmn:conditionExpression>
+    <bpmn:sequenceFlow id="Flow_05rubl7" sourceRef="Activity_1qyeq5s" targetRef="GW_Decyzja" />
+    <bpmn:sequenceFlow id="Flow_0ugdq9y" sourceRef="Activity_0tdfkvd" targetRef="Activity_18lhx3y" />
+    <bpmn:sequenceFlow id="Flow_0xeudep" sourceRef="Activity_18lhx3y" targetRef="Activity_1qyeq5s" />
+    <bpmn:sequenceFlow id="Flow_1voll6l" name="Nie" sourceRef="Gateway_1m37yf6" targetRef="Activity_0tdfkvd">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=productionTestDecision = "rejected"</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
-    <bpmn:sequenceFlow id="Flow_0ewi4wr" sourceRef="Activity_170naqu" targetRef="Gateway_1fv1nhq" />
-    <bpmn:sequenceFlow id="Flow_1huu1sg" name="Tak" sourceRef="Gateway_1fv1nhq" targetRef="Activity_1qgtgo2">
-      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=decision="Zatwierdzono"</bpmn:conditionExpression>
+    <bpmn:sequenceFlow id="Flow_1u2k4oa" sourceRef="Task_ZatwierdzenieWyjatku" targetRef="Gateway_0fmlh48" />
+    <bpmn:sequenceFlow id="Flow_1aqb50q" name="Nie" sourceRef="Gateway_0fmlh48" targetRef="Gateway_1m37yf6">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=productionDataDecision="rejected"</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
-    <bpmn:sequenceFlow id="Flow_13j76c7" sourceRef="Activity_1qgtgo2" targetRef="Activity_1op4tle" />
-    <bpmn:sequenceFlow id="Flow_05sn760" sourceRef="Activity_0aaajmb" targetRef="Activity_1op4tle" />
-    <bpmn:sequenceFlow id="Flow_Impl_Testy" sourceRef="Activity_1op4tle" targetRef="Task_PrzygotowanieTestow" />
-    <bpmn:sequenceFlow id="Flow_1ov0968" sourceRef="Activity_15fout5" targetRef="Activity_04f5wor" />
-    <bpmn:sequenceFlow id="Flow_07nh6gq" sourceRef="Activity_04f5wor" targetRef="GW_DaneProd" />
-    <bpmn:sequenceFlow id="Flow_126su1x" sourceRef="Task_PrzygotowanieTestow" targetRef="Activity_15fout5" />
-    <bpmn:sequenceFlow id="Flow_DaneProd_Tak" name="Tak" sourceRef="GW_DaneProd" targetRef="Task_Wniosek">
-      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=exceptionRequired = "true"</bpmn:conditionExpression>
+    <bpmn:sequenceFlow id="Flow_12uttu3" sourceRef="Activity_06ruy9d" targetRef="Gateway_1m37yf6" />
+    <bpmn:sequenceFlow id="Flow_172ome3" name="Tak" sourceRef="Gateway_0fmlh48" targetRef="Activity_06ruy9d">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=productionDataDecision="approved"</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
-    <bpmn:sequenceFlow id="Flow_Wniosek_Zatw" sourceRef="Task_Wniosek" targetRef="Task_ZatwierdzenieWyjatku" />
-    <bpmn:sequenceFlow id="Flow_02yedrw" sourceRef="Activity_1io7plh" targetRef="Activity_170naqu" />
-    <bpmn:manualTask id="Activity_1lpfss4" name="Utworzenie wymagań projektowych i opisanie metod weryfikacji rezultatów">
-      <bpmn:incoming>Flow_0pt8892</bpmn:incoming>
-      <bpmn:incoming>Flow_1t7xver</bpmn:incoming>
-      <bpmn:incoming>Flow_11aopn7</bpmn:incoming>
-      <bpmn:outgoing>Flow_1pz7o4v</bpmn:outgoing>
+    <bpmn:manualTask id="Activity_06ruy9d" name="Zgłoszenie potrzeby użycia danych produkcyjnych do Zespołu do spraw zarządzania ryzykiem ICT">
+      <bpmn:documentation>Dane dotyczące produkcji
+przechowuje się wyłącznie na potrzeby konkretnych testów, przez ograniczony czas oraz po zatwierdzeniu przez odpowiednią funkcję i zgłoszeniu takich przypadków funkcji zarządzania ryzykiem związanym z ICT
+- DORA 2024/1774 art. 16 ust. 6</bpmn:documentation>
+      <bpmn:incoming>Flow_172ome3</bpmn:incoming>
+      <bpmn:outgoing>Flow_12uttu3</bpmn:outgoing>
     </bpmn:manualTask>
+    <bpmn:userTask id="Activity_18lhx3y" name="Ocena końcowa projektu">
+      <bpmn:documentation>"Ocena końcowa wystawiona przez kierownika zespołu (po konsultacjach z całym zespołem) wraz z opisem słownym oraz udokumentowanymi spostrzeżeniami jest przekazywana
+osobie zarządzającej firmą/organizacją, do której należy decyzja o tym, jakie działania zostaną podjęte w dalszej kolejności."
+ - Ewaluacja i organizacja projektów informatycznych Zaskórski rozdział 5.3.4. Zespół kontroli jakości strona 170</bpmn:documentation>
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+        <zeebe:formDefinition formId="Form_ocena_koncowa" />
+        <zeebe:assignmentDefinition assignee="demo" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0ugdq9y</bpmn:incoming>
+      <bpmn:outgoing>Flow_0xeudep</bpmn:outgoing>
+    </bpmn:userTask>
   </bpmn:process>
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
     <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_04payxm">
       <bpmndi:BPMNShape id="Participant_1mi3cn8_di" bpmnElement="Participant_1mi3cn8" isHorizontal="true">
-        <dc:Bounds x="154" y="78" width="3822" height="1382" />
+        <dc:Bounds x="154" y="60" width="5296" height="1700" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_1f3lri0_di" bpmnElement="Lane_1f3lri0" isHorizontal="true">
+        <dc:Bounds x="184" y="250" width="5266" height="230" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_1exskdl_di" bpmnElement="Lane_1exskdl" isHorizontal="true">
+        <dc:Bounds x="184" y="60" width="5266" height="190" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Lane_0fcr6rp_di" bpmnElement="Lane_0fcr6rp" isHorizontal="true">
-        <dc:Bounds x="184" y="78" width="3792" height="262" />
+        <dc:Bounds x="184" y="480" width="5266" height="220" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Lane_1qowz5q_di" bpmnElement="Lane_1qowz5q" isHorizontal="true">
-        <dc:Bounds x="184" y="340" width="3792" height="300" />
+        <dc:Bounds x="184" y="700" width="5266" height="300" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Lane_1titb4l_di" bpmnElement="Lane_1titb4l" isHorizontal="true">
-        <dc:Bounds x="184" y="640" width="3792" height="240" />
+        <dc:Bounds x="184" y="1000" width="5266" height="240" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Lane_0seofoc_di" bpmnElement="Lane_0seofoc" isHorizontal="true">
-        <dc:Bounds x="184" y="880" width="3792" height="215" />
+        <dc:Bounds x="184" y="1240" width="5266" height="215" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Lane_1yd5vnz_di" bpmnElement="Lane_1yd5vnz" isHorizontal="true">
-        <dc:Bounds x="184" y="1095" width="3792" height="365" />
+        <dc:Bounds x="184" y="1455" width="5266" height="305" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
-        <dc:Bounds x="239" y="1247" width="36" height="36" />
+        <dc:Bounds x="239" y="1607" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="213" y="1287" width="89" height="27" />
+          <dc:Bounds x="213" y="1647" width="89" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_1d6m3cb_di" bpmnElement="Activity_1d6m3cb">
-        <dc:Bounds x="571" y="1225" width="130" height="80" />
+        <dc:Bounds x="571" y="1585" width="130" height="80" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="GW_Dostawca_di" bpmnElement="GW_Dostawca" isMarkerVisible="true">
-        <dc:Bounds x="791" y="1240" width="50" height="50" />
+        <dc:Bounds x="791" y="1600" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="768" y="1297" width="106" height="40" />
+          <dc:Bounds x="768" y="1657" width="106" height="40" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Task_Rejestracja_di" bpmnElement="Task_Rejestracja">
-        <dc:Bounds x="361" y="1225" width="130" height="80" />
+        <dc:Bounds x="361" y="1585" width="130" height="80" />
         <bpmndi:BPMNLabel />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Gateway_1m37yf6_di" bpmnElement="Gateway_1m37yf6" isMarkerVisible="true">
-        <dc:Bounds x="2591" y="213" width="50" height="50" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="2577" y="137" width="77" height="53" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_18lhx3y_di" bpmnElement="Activity_18lhx3y">
-        <dc:Bounds x="3021" y="198" width="130" height="80" />
-        <bpmndi:BPMNLabel />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="GW_Decyzja_di" bpmnElement="GW_Decyzja" isMarkerVisible="true">
-        <dc:Bounds x="3231" y="213" width="50" height="50" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="3215" y="273" width="81" height="40" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Event_1tt5bac_di" bpmnElement="Event_1tt5bac">
-        <dc:Bounds x="3878" y="472" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="3864" y="512" width="65" height="27" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_Weryfikacja_di" bpmnElement="Task_Weryfikacja">
-        <dc:Bounds x="3461" y="450" width="130" height="80" />
-        <bpmndi:BPMNLabel />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Gateway_0qptqsj_di" bpmnElement="Gateway_0qptqsj" isMarkerVisible="true">
-        <dc:Bounds x="3691" y="465" width="50" height="50" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="3677" y="408" width="77" height="40" />
-        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Gateway_1fv1nhq_di" bpmnElement="Gateway_1fv1nhq" isMarkerVisible="true">
-        <dc:Bounds x="1531" y="193" width="50" height="50" />
+        <dc:Bounds x="1531" y="553" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1511" y="253" width="90" height="80" />
+          <dc:Bounds x="1511" y="613" width="90" height="80" />
         </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_110ntbj_di" bpmnElement="Activity_1op4tle">
-        <dc:Bounds x="1891" y="718" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_167mi51_di" bpmnElement="Activity_1qgtgo2">
-        <dc:Bounds x="1641" y="718" width="100" height="80" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_0jph002_di" bpmnElement="Activity_1j4g3re">
-        <dc:Bounds x="3301" y="708" width="100" height="80" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_0mdbssp_di" bpmnElement="Activity_0aaajmb">
-        <dc:Bounds x="3666" y="718" width="100" height="80" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_1289au3_di" bpmnElement="Activity_04f5wor">
-        <dc:Bounds x="2266" y="478" width="100" height="80" />
-        <bpmndi:BPMNLabel />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_0t3xm8s_di" bpmnElement="Task_PrzygotowanieTestow">
-        <dc:Bounds x="1976" y="478" width="100" height="80" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_11faehg_di" bpmnElement="Activity_15fout5">
-        <dc:Bounds x="2116" y="478" width="100" height="80" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_Wniosek_di" bpmnElement="Task_Wniosek">
-        <dc:Bounds x="2381" y="368" width="130" height="80" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_ZatwierdzenieWyjatku_di" bpmnElement="Task_ZatwierdzenieWyjatku">
-        <dc:Bounds x="2381" y="198" width="130" height="80" />
-        <bpmndi:BPMNLabel />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="GW_DaneProd_di" bpmnElement="GW_DaneProd" isMarkerVisible="true">
-        <dc:Bounds x="2421" y="493" width="50" height="50" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="2372" y="555" width="167" height="27" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_06dhlm3_di" bpmnElement="Activity_1en41fm">
-        <dc:Bounds x="2776" y="378" width="100" height="80" />
+        <dc:Bounds x="1641" y="1078" width="100" height="80" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_096hdli_di" bpmnElement="Activity_170naqu">
-        <dc:Bounds x="1346" y="178" width="100" height="80" />
+        <dc:Bounds x="1346" y="538" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_1bojclq_di" bpmnElement="Task_Dostawca">
-        <dc:Bounds x="966" y="1225" width="100" height="80" />
+        <dc:Bounds x="966" y="1585" width="120" height="80" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_04t0xi3_di" bpmnElement="Activity_1io7plh">
-        <dc:Bounds x="1256" y="1225" width="100" height="80" />
+        <dc:Bounds x="1256" y="1585" width="100" height="80" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_145z1r1_di" bpmnElement="Activity_1lpfss4">
-        <dc:Bounds x="1041" y="958" width="100" height="80" />
+        <dc:Bounds x="1041" y="1318" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_DaneProd_di" bpmnElement="GW_DaneProd" isMarkerVisible="true">
+        <dc:Bounds x="2421" y="853" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2372" y="915" width="167" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Wniosek_di" bpmnElement="Task_Wniosek">
+        <dc:Bounds x="2381" y="728" width="130" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0t3xm8s_di" bpmnElement="Task_PrzygotowanieTestow">
+        <dc:Bounds x="1910" y="838" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1289au3_di" bpmnElement="Activity_04f5wor">
+        <dc:Bounds x="2205" y="838" width="130" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_110ntbj_di" bpmnElement="Activity_1op4tle">
+        <dc:Bounds x="1910" y="1078" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_11faehg_di" bpmnElement="Activity_15fout5">
+        <dc:Bounds x="2060" y="838" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_06dhlm3_di" bpmnElement="Activity_1en41fm">
+        <dc:Bounds x="3430" y="738" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0mdbssp_di" bpmnElement="Activity_0aaajmb">
+        <dc:Bounds x="5095" y="1070" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0jph002_di" bpmnElement="Activity_1j4g3re">
+        <dc:Bounds x="4730" y="1060" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_0qptqsj_di" bpmnElement="Gateway_0qptqsj" isMarkerVisible="true">
+        <dc:Bounds x="5120" y="817" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5106" y="760" width="77" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Weryfikacja_di" bpmnElement="Task_Weryfikacja">
+        <dc:Bounds x="4890" y="802" width="130" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1tt5bac_di" bpmnElement="Event_1tt5bac">
+        <dc:Bounds x="5307" y="824" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5293" y="864" width="65" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_Decyzja_di" bpmnElement="GW_Decyzja" isMarkerVisible="true">
+        <dc:Bounds x="4660" y="573" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4644" y="633" width="81" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0yp90cd_di" bpmnElement="Activity_0tdfkvd">
+        <dc:Bounds x="3860" y="558" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1k0byo5_di" bpmnElement="Activity_1qyeq5s">
+        <dc:Bounds x="4320" y="130" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ZatwierdzenieWyjatku_di" bpmnElement="Task_ZatwierdzenieWyjatku">
+        <dc:Bounds x="2381" y="350" width="130" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1m37yf6_di" bpmnElement="Gateway_1m37yf6" isMarkerVisible="true">
+        <dc:Bounds x="3235" y="365" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3221" y="289" width="77" height="53" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_0fmlh48_di" bpmnElement="Gateway_0fmlh48" isMarkerVisible="true">
+        <dc:Bounds x="2595" y="365" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2582" y="302" width="77" height="53" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_017fhde_di" bpmnElement="Activity_06ruy9d">
+        <dc:Bounds x="2790" y="350" width="160" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_18lhx3y_di" bpmnElement="Activity_18lhx3y">
+        <dc:Bounds x="4075" y="558" width="130" height="80" />
+        <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Flow_1i9j8un_di" bpmnElement="Flow_1i9j8un">
-        <di:waypoint x="275" y="1265" />
-        <di:waypoint x="361" y="1265" />
+        <di:waypoint x="275" y="1625" />
+        <di:waypoint x="361" y="1625" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_0hsjnlo_di" bpmnElement="Flow_0hsjnlo">
-        <di:waypoint x="491" y="1265" />
-        <di:waypoint x="571" y="1265" />
+        <di:waypoint x="491" y="1625" />
+        <di:waypoint x="571" y="1625" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_15ziio5_di" bpmnElement="Flow_15ziio5">
-        <di:waypoint x="701" y="1265" />
-        <di:waypoint x="791" y="1265" />
+        <di:waypoint x="701" y="1625" />
+        <di:waypoint x="791" y="1625" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_0pt8892_di" bpmnElement="Flow_0pt8892">
-        <di:waypoint x="816" y="1240" />
-        <di:waypoint x="816" y="988" />
-        <di:waypoint x="1041" y="988" />
+        <di:waypoint x="816" y="1600" />
+        <di:waypoint x="816" y="1348" />
+        <di:waypoint x="1041" y="1348" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="787" y="1203" width="17" height="14" />
+          <dc:Bounds x="787" y="1563" width="17" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_Dostawca_Tak_di" bpmnElement="Flow_Dostawca_Tak">
-        <di:waypoint x="841" y="1265" />
-        <di:waypoint x="966" y="1265" />
+        <di:waypoint x="841" y="1625" />
+        <di:waypoint x="966" y="1625" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="863" y="1245" width="18" height="14" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_1t7xver_di" bpmnElement="Flow_1t7xver">
-        <di:waypoint x="1556" y="193" />
-        <di:waypoint x="1556" y="120" />
-        <di:waypoint x="1106" y="120" />
-        <di:waypoint x="1106" y="958" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1527" y="171" width="17" height="14" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_11aopn7_di" bpmnElement="Flow_11aopn7">
-        <di:waypoint x="1016" y="1225" />
-        <di:waypoint x="1016" y="1008" />
-        <di:waypoint x="1041" y="1008" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_1pz7o4v_di" bpmnElement="Flow_1pz7o4v">
-        <di:waypoint x="1141" y="998" />
-        <di:waypoint x="1214" y="998" />
-        <di:waypoint x="1214" y="1265" />
-        <di:waypoint x="1256" y="1265" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_00tp22s_di" bpmnElement="Flow_00tp22s">
-        <di:waypoint x="2511" y="238" />
-        <di:waypoint x="2591" y="238" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_1voll6l_di" bpmnElement="Flow_1voll6l">
-        <di:waypoint x="2641" y="238" />
-        <di:waypoint x="3021" y="238" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="2795" y="211" width="17" height="14" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_05omf6l_di" bpmnElement="Flow_05omf6l">
-        <di:waypoint x="2616" y="263" />
-        <di:waypoint x="2616" y="418" />
-        <di:waypoint x="2776" y="418" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="2627" y="291" width="18" height="14" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_1g0faxo_di" bpmnElement="Flow_1g0faxo">
-        <di:waypoint x="2471" y="518" />
-        <di:waypoint x="3086" y="518" />
-        <di:waypoint x="3086" y="278" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="2523" y="531" width="17" height="14" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_1ltd9dc_di" bpmnElement="Flow_1ltd9dc">
-        <di:waypoint x="2876" y="418" />
-        <di:waypoint x="3066" y="418" />
-        <di:waypoint x="3066" y="278" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_Dec_GW_di" bpmnElement="Flow_Dec_GW">
-        <di:waypoint x="3151" y="238" />
-        <di:waypoint x="3231" y="238" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_Decyzja_PoprWym_di" bpmnElement="Flow_Decyzja_PoprWym">
-        <di:waypoint x="3256" y="213" />
-        <di:waypoint x="3256" y="118" />
-        <di:waypoint x="1720" y="118" />
-        <di:waypoint x="1720" y="718" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="3267" y="171" width="17" height="14" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_Decyzja_Akceptacja_di" bpmnElement="Flow_Decyzja_Akceptacja">
-        <di:waypoint x="3281" y="238" />
-        <di:waypoint x="3351" y="238" />
-        <di:waypoint x="3351" y="708" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="3308" y="220" width="18" height="14" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_134axdn_di" bpmnElement="Flow_134axdn">
-        <di:waypoint x="3741" y="490" />
-        <di:waypoint x="3878" y="490" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="3777" y="472" width="18" height="14" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_Wdrozenie_Weryf_di" bpmnElement="Flow_Wdrozenie_Weryf">
-        <di:waypoint x="3401" y="748" />
-        <di:waypoint x="3526" y="748" />
-        <di:waypoint x="3526" y="530" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_1rsmves_di" bpmnElement="Flow_1rsmves">
-        <di:waypoint x="3591" y="490" />
-        <di:waypoint x="3691" y="490" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_00yi8v3_di" bpmnElement="Flow_00yi8v3">
-        <di:waypoint x="3716" y="515" />
-        <di:waypoint x="3716" y="718" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="3687" y="562" width="17" height="14" />
+          <dc:Bounds x="863" y="1605" width="18" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_0ewi4wr_di" bpmnElement="Flow_0ewi4wr">
-        <di:waypoint x="1446" y="218" />
-        <di:waypoint x="1531" y="218" />
+        <di:waypoint x="1446" y="578" />
+        <di:waypoint x="1531" y="578" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1t7xver_di" bpmnElement="Flow_1t7xver">
+        <di:waypoint x="1556" y="553" />
+        <di:waypoint x="1556" y="500" />
+        <di:waypoint x="1106" y="500" />
+        <di:waypoint x="1106" y="1318" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1527" y="535" width="17" height="14" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1huu1sg_di" bpmnElement="Flow_1huu1sg">
-        <di:waypoint x="1581" y="218" />
-        <di:waypoint x="1676" y="218" />
-        <di:waypoint x="1676" y="718" />
+        <di:waypoint x="1581" y="578" />
+        <di:waypoint x="1676" y="578" />
+        <di:waypoint x="1676" y="1078" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1614" y="200" width="18" height="14" />
+          <dc:Bounds x="1614" y="560" width="18" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Decyzja_PoprWym_di" bpmnElement="Flow_Decyzja_PoprWym">
+        <di:waypoint x="4685" y="573" />
+        <di:waypoint x="4685" y="100" />
+        <di:waypoint x="1710" y="100" />
+        <di:waypoint x="1710" y="1078" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4651" y="457" width="17" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_13j76c7_di" bpmnElement="Flow_13j76c7">
-        <di:waypoint x="1741" y="758" />
-        <di:waypoint x="1891" y="758" />
+        <di:waypoint x="1741" y="1118" />
+        <di:waypoint x="1910" y="1118" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_05sn760_di" bpmnElement="Flow_05sn760">
-        <di:waypoint x="3716" y="798" />
-        <di:waypoint x="3716" y="828" />
-        <di:waypoint x="1941" y="828" />
-        <di:waypoint x="1941" y="798" />
+      <bpmndi:BPMNEdge id="Flow_02yedrw_di" bpmnElement="Flow_02yedrw">
+        <di:waypoint x="1306" y="1585" />
+        <di:waypoint x="1306" y="578" />
+        <di:waypoint x="1346" y="578" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_Impl_Testy_di" bpmnElement="Flow_Impl_Testy">
-        <di:waypoint x="1941" y="718" />
-        <di:waypoint x="1941" y="518" />
-        <di:waypoint x="1976" y="518" />
+      <bpmndi:BPMNEdge id="Flow_11aopn7_di" bpmnElement="Flow_11aopn7">
+        <di:waypoint x="1016" y="1585" />
+        <di:waypoint x="1016" y="1368" />
+        <di:waypoint x="1041" y="1368" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_1ov0968_di" bpmnElement="Flow_1ov0968">
-        <di:waypoint x="2216" y="518" />
-        <di:waypoint x="2266" y="518" />
+      <bpmndi:BPMNEdge id="Flow_1pz7o4v_di" bpmnElement="Flow_1pz7o4v">
+        <di:waypoint x="1171" y="1358" />
+        <di:waypoint x="1214" y="1358" />
+        <di:waypoint x="1214" y="1625" />
+        <di:waypoint x="1256" y="1625" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_07nh6gq_di" bpmnElement="Flow_07nh6gq">
-        <di:waypoint x="2366" y="518" />
-        <di:waypoint x="2421" y="518" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_126su1x_di" bpmnElement="Flow_126su1x">
-        <di:waypoint x="2076" y="518" />
-        <di:waypoint x="2116" y="518" />
+        <di:waypoint x="2335" y="878" />
+        <di:waypoint x="2421" y="878" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_DaneProd_Tak_di" bpmnElement="Flow_DaneProd_Tak">
-        <di:waypoint x="2446" y="493" />
-        <di:waypoint x="2446" y="448" />
+        <di:waypoint x="2446" y="853" />
+        <di:waypoint x="2446" y="808" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2467" y="472" width="18" height="14" />
+          <dc:Bounds x="2401" y="823" width="18" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1g0faxo_di" bpmnElement="Flow_1g0faxo">
+        <di:waypoint x="2471" y="878" />
+        <di:waypoint x="3930" y="878" />
+        <di:waypoint x="3930" y="638" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2734" y="891" width="17" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_Wniosek_Zatw_di" bpmnElement="Flow_Wniosek_Zatw">
-        <di:waypoint x="2446" y="368" />
-        <di:waypoint x="2446" y="278" />
+        <di:waypoint x="2446" y="728" />
+        <di:waypoint x="2446" y="430" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_02yedrw_di" bpmnElement="Flow_02yedrw">
-        <di:waypoint x="1306" y="1225" />
-        <di:waypoint x="1306" y="218" />
-        <di:waypoint x="1346" y="218" />
+      <bpmndi:BPMNEdge id="Flow_Impl_Testy_di" bpmnElement="Flow_Impl_Testy">
+        <di:waypoint x="1960" y="1078" />
+        <di:waypoint x="1960" y="918" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_126su1x_di" bpmnElement="Flow_126su1x">
+        <di:waypoint x="2010" y="878" />
+        <di:waypoint x="2060" y="878" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1ov0968_di" bpmnElement="Flow_1ov0968">
+        <di:waypoint x="2160" y="878" />
+        <di:waypoint x="2205" y="878" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_05sn760_di" bpmnElement="Flow_05sn760">
+        <di:waypoint x="5145" y="1150" />
+        <di:waypoint x="5145" y="1188" />
+        <di:waypoint x="1960" y="1188" />
+        <di:waypoint x="1960" y="1158" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_05omf6l_di" bpmnElement="Flow_05omf6l">
+        <di:waypoint x="3260" y="415" />
+        <di:waypoint x="3260" y="778" />
+        <di:waypoint x="3430" y="778" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3271" y="490" width="18" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1ltd9dc_di" bpmnElement="Flow_1ltd9dc">
+        <di:waypoint x="3530" y="778" />
+        <di:waypoint x="3890" y="778" />
+        <di:waypoint x="3890" y="640" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_00yi8v3_di" bpmnElement="Flow_00yi8v3">
+        <di:waypoint x="5145" y="867" />
+        <di:waypoint x="5145" y="1070" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5116" y="914" width="17" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Decyzja_Akceptacja_di" bpmnElement="Flow_Decyzja_Akceptacja">
+        <di:waypoint x="4710" y="598" />
+        <di:waypoint x="4780" y="598" />
+        <di:waypoint x="4780" y="1060" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4737" y="580" width="18" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Wdrozenie_Weryf_di" bpmnElement="Flow_Wdrozenie_Weryf">
+        <di:waypoint x="4830" y="1100" />
+        <di:waypoint x="4955" y="1100" />
+        <di:waypoint x="4955" y="882" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1rsmves_di" bpmnElement="Flow_1rsmves">
+        <di:waypoint x="5020" y="842" />
+        <di:waypoint x="5120" y="842" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_134axdn_di" bpmnElement="Flow_134axdn">
+        <di:waypoint x="5170" y="842" />
+        <di:waypoint x="5307" y="842" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5206" y="824" width="18" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_05rubl7_di" bpmnElement="Flow_05rubl7">
+        <di:waypoint x="4420" y="170" />
+        <di:waypoint x="4470" y="170" />
+        <di:waypoint x="4470" y="598" />
+        <di:waypoint x="4660" y="598" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0ugdq9y_di" bpmnElement="Flow_0ugdq9y">
+        <di:waypoint x="3960" y="598" />
+        <di:waypoint x="4075" y="598" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0xeudep_di" bpmnElement="Flow_0xeudep">
+        <di:waypoint x="4205" y="598" />
+        <di:waypoint x="4290" y="598" />
+        <di:waypoint x="4290" y="170" />
+        <di:waypoint x="4320" y="170" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1voll6l_di" bpmnElement="Flow_1voll6l">
+        <di:waypoint x="3285" y="390" />
+        <di:waypoint x="3910" y="390" />
+        <di:waypoint x="3910" y="558" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3361" y="403" width="17" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1u2k4oa_di" bpmnElement="Flow_1u2k4oa">
+        <di:waypoint x="2511" y="390" />
+        <di:waypoint x="2595" y="390" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1aqb50q_di" bpmnElement="Flow_1aqb50q">
+        <di:waypoint x="2620" y="415" />
+        <di:waypoint x="2620" y="572" />
+        <di:waypoint x="3110" y="572" />
+        <di:waypoint x="3110" y="390" />
+        <di:waypoint x="3235" y="390" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2581" y="438" width="17" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_12uttu3_di" bpmnElement="Flow_12uttu3">
+        <di:waypoint x="2950" y="390" />
+        <di:waypoint x="3235" y="390" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_172ome3_di" bpmnElement="Flow_172ome3">
+        <di:waypoint x="2645" y="390" />
+        <di:waypoint x="2790" y="390" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2709" y="372" width="18" height="14" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

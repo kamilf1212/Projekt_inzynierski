@@ -17,88 +17,164 @@
       }
     },
     {
-      "label": "Rodzaj wyjątku",
+      "text": "## Dane produkcyjne",
+      "type": "text",
+      "layout": {
+        "row": "Row_1q7r6j1",
+        "columns": null
+      },
+      "id": "Field_0qs5b45"
+    },
+    {
+      "label": "Czy zakłada się użycie danych produkcyjnych?",
       "values": [
         {
-          "label": "Dane produkcyjne w testach",
-          "value": "Dane produkcyjne w testach"
+          "label": "tak",
+          "value": "true"
         },
         {
-          "label": "Test w środowisku produkcyjnym",
-          "value": "Test w środowisku produkcyjnym"
-        },
-        {
-          "label": "Dane produkcyjne i test w środowisku produkcyjnym",
-          "value": "Dane produkcyjne i test w środowisku produkcyjnym"
+          "label": "nie",
+          "value": "false"
         }
       ],
-      "type": "radio",
-      "id": "Field_exceptionType",
-      "key": "exceptionType",
-      "validate": {
-        "required": true
-      },
+      "type": "select",
       "layout": {
-        "row": "Row_0iu9gkh"
-      }
+        "row": "Row_0ghwy90",
+        "columns": null
+      },
+      "id": "Field_1mnla9e",
+      "key": "productionDataRequest"
     },
     {
-      "label": "Uzasadnienie (dlaczego dane zanonimizowane i środowisko testowe nie wystarczają)",
-      "type": "textarea",
-      "id": "Field_justification",
-      "key": "exceptionJustification",
-      "validate": {
-        "required": true
-      },
-      "layout": {
-        "row": "Row_1qfdos5"
-      }
-    },
-    {
-      "label": "Zakres danych i/lub testów",
+      "label": "Testy, które zostaną przeprowadzone z użyciem danych produkcyjnych",
       "type": "textarea",
       "id": "Field_scope",
-      "key": "exceptionScope",
+      "key": "testsUsingProductionData",
       "validate": {
         "required": true
       },
       "layout": {
         "row": "Row_041k47l"
+      },
+      "conditional": {
+        "hide": "=productionDataRequest=\"false\""
       }
     },
     {
       "subtype": "date",
       "type": "datetime",
       "id": "Field_dateFrom",
-      "key": "plannedStartDate",
+      "key": "plannedProductionDataUsageStartDate",
       "dateLabel": "Planowany termin wykorzystania danych: od",
       "validate": {
         "required": true
       },
       "layout": {
         "row": "Row_10pt4li"
+      },
+      "conditional": {
+        "hide": "=productionDataRequest=\"false\""
       }
     },
     {
       "subtype": "date",
       "type": "datetime",
       "id": "Field_dateTo",
-      "key": "plannedEndDate",
+      "key": "plannedProductionDataUsageEndDate",
       "dateLabel": "Planowany termin wykorzystania danych: do",
       "validate": {
         "required": true
       },
       "layout": {
         "row": "Row_1k4uytw"
+      },
+      "conditional": {
+        "hide": "=productionDataRequest=\"false\""
       }
     },
     {
-      "label": "Zabezpieczenia (np. ograniczony dostęp, logowanie, usunięcie danych po testach)",
-      "type": "textarea",
-      "id": "Field_safeguards",
-      "key": "safeguards",
+      "text": "## Testy w środowisku produkcyjnym",
+      "type": "text",
       "layout": {
-        "row": "Row_0uytpbu"
+        "row": "Row_0idohty",
+        "columns": null
+      },
+      "id": "Field_190knbm"
+    },
+    {
+      "label": "Czy zakłada się wykonanie testów w środowisku produkcyjnym?",
+      "values": [
+        {
+          "label": "Value",
+          "value": "value"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_1395hvw",
+        "columns": null
+      },
+      "id": "Field_0eqaz4b",
+      "key": "productionTestsRequest"
+    },
+    {
+      "label": "Testy produkcyjne (opis i zakres osobno dla każdego testu)",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0urs0xq",
+        "columns": null
+      },
+      "id": "Field_0mahrt1",
+      "key": "textfield_rrvv5g",
+      "conditional": {
+        "hide": "=productionTestsRequest=\"false\""
+      }
+    },
+    {
+      "label": "Uzasadnienie (dlaczego środowisko produkcyjne jest konieczne, dla każdego testu osobno)",
+      "type": "textarea",
+      "id": "Field_justification",
+      "key": "productionTestsJustification",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "Row_04mn2ny"
+      },
+      "conditional": {
+        "hide": "=productionTestsRequest=\"false\""
+      }
+    },
+    {
+      "subtype": "date",
+      "type": "datetime",
+      "id": "Field_testDateFrom",
+      "key": "plannedProductionTestStartDate",
+      "dateLabel": "Planowany termin testów w środowisku produkcyjnym: od",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "Row_testDateFrom"
+      },
+      "conditional": {
+        "hide": "=productionTestsRequest=\"false\""
+      }
+    },
+    {
+      "subtype": "date",
+      "type": "datetime",
+      "id": "Field_testDateTo",
+      "key": "plannedProductionTestEndDate",
+      "dateLabel": "Planowany termin testów w środowisku produkcyjnym: do",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "Row_testDateTo"
+      },
+      "conditional": {
+        "hide": "=productionTestsRequest=\"false\""
       }
     },
     {
@@ -111,14 +187,6 @@
       },
       "layout": {
         "row": "Row_06oxzin"
-      }
-    },
-    {
-      "text": "**Załączniki:** do wniosku należy dołączyć dokumenty z wcześniejszych kroków procesu: wymagania projektowe i metody weryfikacji rezultatów, projekt rozwiązania i awaryjny plan wycofania zmian oraz wyniki testów w środowisku nieprodukcyjnym.",
-      "type": "text",
-      "id": "Field_attachmentsNote",
-      "layout": {
-        "row": "Row_0enmcmp"
       }
     }
   ],

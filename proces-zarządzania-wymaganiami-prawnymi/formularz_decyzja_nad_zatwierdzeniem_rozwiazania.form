@@ -1,20 +1,40 @@
 {
-  "type": "default",
-  "id": "Form_1emljos",
   "components": [
     {
+      "text": "# Decyzja nad zatwierdzeniem rozwiązania",
       "type": "text",
       "id": "Field_title_solutionDecision",
-      "text": "# Decyzja nad zatwierdzeniem rozwiązania"
+      "layout": {
+        "row": "Row_0r5q35e"
+      }
     },
     {
-      "type": "radio",
-      "id": "Field_solutionDecision",
-      "key": "solutionDecision",
-      "label": "Czy rozwiązanie zostało zatwierdzone?",
-      "validate": {
-        "required": true
+      "text": "### Ocena końcowa kierownika zespołu",
+      "type": "text",
+      "id": "Field_title_assessment",
+      "layout": {
+        "row": "Row_1qx7p06"
+      }
+    },
+    {
+      "text": "**Kierownik zespołu:** {{teamLeader}}\n\n**Rekomendacja:** {{finalRecommendation}}\n\n**Opis słowny oceny:** {{verbalDescription}}\n\n**Udokumentowane spostrzeżenia:** {{documentedObservations}}\n\n**Możliwości eliminacji lub ograniczania ryzyka:** {{riskAssessment}}",
+      "type": "text",
+      "layout": {
+        "row": "Row_1fif9pc",
+        "columns": null
       },
+      "id": "Field_1crqz96"
+    },
+    {
+      "text": "### Decyzja",
+      "type": "text",
+      "id": "Field_title_decision",
+      "layout": {
+        "row": "Row_055js8j"
+      }
+    },
+    {
+      "label": "Czy rozwiązanie zostało zatwierdzone?",
       "values": [
         {
           "label": "Tak",
@@ -24,9 +44,49 @@
           "label": "Nie",
           "value": "rejected"
         }
-      ]
+      ],
+      "type": "radio",
+      "id": "Field_solutionDecision",
+      "key": "solutionDecision",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "Row_1e74nue"
+      }
+    },
+    {
+      "label": "Jakie działania zostaną podjęte w dalszej kolejności?",
+      "type": "textarea",
+      "id": "Field_nextActions",
+      "key": "nextActions",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "Row_0r4ce3j"
+      }
+    },
+    {
+      "label": "Osoba zatwierdzająca",
+      "type": "textfield",
+      "id": "Field_decisionMaker",
+      "key": "decisionMaker",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "Row_0z4c3hb"
+      }
     }
   ],
+  "type": "default",
+  "id": "Form_1emljos",
   "executionPlatform": "Camunda Cloud",
-  "executionPlatformVersion": "8.10.0"
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.52.0"
+  },
+  "schemaVersion": 19
 }
